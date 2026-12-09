@@ -1107,7 +1107,9 @@ const K = {
   dados:   id => 'gtm.dados.' + id, // dados de negócio POR barbearia
   sessao:  'gtm.sessao.v2',
   nuvem:   'gtm.nuvem.v2',
-  outbox:  id => 'gtm.outbox.' + id
+  outbox:  id => 'gtm.outbox.' + id,
+  perfil:  'gtm.perfil.v1',        // último perfil confirmado pelo servidor (abre o app sem internet)
+  ultimoEmail: 'gtm.ultimoEmail.v1' // pré-preenche o login depois de sair/expirar
 };
 
 /** Config fixa da AGENDA (Supabase) — independente de config.js/Nuvem de propósito:
@@ -1280,6 +1282,13 @@ const Session = (() => {
     return atual;
   }
   function fechar() { atual = null; try { localStorage.removeItem(K.sessao); } catch (e) {} }
+  /** Troca só o token (renovação automática), sem mexer em usuário/barbearia. */
+  function atualizarToken(token, refresh, expira_em) {
+    if (!atual) return;
+    atual = Object.freeze({ ...atual, token, refresh: refresh || atual.refresh, expira_em });
+    const p = jget(K.sessao, null);
+    if (p) jset(K.sessao, { ...p, token: atual.token, refresh: atual.refresh, expira_em: atual.expira_em });
+  }
   function ativa() { return atual; }
   function exigir() {
     if (!atual) throw new Error('Operação bloqueada: nenhuma sessão autenticada.');
@@ -1291,7 +1300,7 @@ const Session = (() => {
   function papel() { return exigir().usuario.papel; }
   function ehProprietario() { return ['proprietario', 'admin_plataforma'].includes(papel()); }
   function salvaPersistida() { return jget(K.sessao, null); }
-  return { abrir, fechar, ativa, exigir, barbeariaId, usuarioId, papel, ehProprietario, salvaPersistida };
+  return { abrir, fechar, atualizarToken, ativa, exigir, barbeariaId, usuarioId, papel, ehProprietario, salvaPersistida };
 })();
 
 /* ------------------------------------------------------------------
@@ -1321,6 +1330,10 @@ function erroNuvem(json, status) {
     return { codigo: 'limite', msg: seg ? `Aguarde ${seg} segundos e tente de novo.` : 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.' };
   if (cod === 'bad_jwt' || t.includes('jwt') || t.includes('token has expired') || t.includes('invalid token') || (status === 401 && !cru))
     return { codigo: 'sessao_expirada', msg: 'Seu acesso expirou. Entre de novo com e-mail e senha.' };
+  if (cod === 'email_address_not_authorized' || t.includes('not authorized'))
+    return { codigo: 'email_bloqueado', msg: 'O envio de e-mail de senha está bloqueado no servidor do app. Fale com quem te passou o app para ele trocar sua senha.' };
+  if (cod === 'user_banned' || t.includes('banned'))
+    return { codigo: 'bloqueado', msg: 'Esta conta está bloqueada. Fale com quem te passou o app.' };
   if (t.includes('invalid email') || t.includes('unable to validate email'))
     return { codigo: 'email_invalido', msg: 'E-mail inválido. Confira se digitou certinho.' };
   if (status >= 500) return { codigo: 'servidor', msg: 'O servidor não respondeu agora. Tente de novo em alguns minutos.' };
@@ -1375,11 +1388,31 @@ const Nuvem = (() => {
     return true;
   }
   function usarPadrao() { try { localStorage.removeItem(K.nuvem); } catch (e) {} }
-  async function req(caminho, opts) {
+  /** Renova o token do financeiro (uma renovação por vez, mesmo com várias chamadas juntas). */
+  let renovando = null;
+  async function renovarToken() {
+    const s = Session.ativa();
+    if (!s || !s.refresh) throw Object.assign(new Error('Seu acesso expirou. Entre de novo com e-mail e senha.'), { codigo: 'sessao_expirada' });
+    if (!renovando) renovando = (async () => {
+      const c = cfg();
+      const r = await fetchNuvem(c.url + '/auth/v1/token?grant_type=refresh_token', { method: 'POST',
+        headers: { 'apikey': c.anonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: s.refresh }) });
+      const txt = await r.text(); let json = null; try { json = txt ? JSON.parse(txt) : null; } catch (e) {}
+      if (!r.ok) { const e = erroNuvem(json, r.status); const err = new Error(e.msg); err.codigo = r.status === 400 || r.status === 401 ? 'sessao_expirada' : e.codigo; err.status = r.status; throw err; }
+      Session.atualizarToken(json.access_token, json.refresh_token, Date.now() + ((json.expires_in || 3600) * 1000));
+    })().finally(() => { renovando = null; });
+    return renovando;
+  }
+  async function req(caminho, opts, jaTentou) {
     const c = cfg();
     if (!c) throw new Error('Nuvem não configurada');
     opts = opts || {};
-    const s = Session.ativa();
+    let s = Session.ativa();
+    const ehAuth = caminho.startsWith('/auth/v1/token') || caminho.startsWith('/auth/v1/signup') || caminho.startsWith('/auth/v1/recover');
+    // token vencendo (app ficou aberto/em segundo plano) → renova antes de chamar
+    if (!ehAuth && s && s.token && s.refresh && s.expira_em && Date.now() > s.expira_em - 60000) {
+      try { await renovarToken(); s = Session.ativa(); } catch (e) { if (e.codigo === 'offline' || e.codigo === 'servidor_fora') throw e; }
+    }
     const headers = Object.assign({
       'apikey': c.anonKey,
       'Content-Type': 'application/json',
@@ -1390,6 +1423,10 @@ const Nuvem = (() => {
     let json = null; try { json = txt ? JSON.parse(txt) : null; } catch (e) { json = txt; }
     if (!r.ok) {
       const e = erroNuvem(json, r.status);
+      // 401 com sessão ativa: tenta renovar o token UMA vez e repete a chamada
+      if (!jaTentou && !ehAuth && r.status === 401 && s && s.refresh) {
+        try { await renovarToken(); return await req(caminho, opts, true); } catch (e2) { /* cai no erro original */ }
+      }
       const err = new Error(e.msg); err.codigo = e.codigo; err.status = r.status; err.payload = json; throw err;
     }
     return json;
@@ -1474,7 +1511,13 @@ const AgendaCloud = (() => {
       atual.barbearia_id = perfil.barbearia_id; atual.nome = perfil.nome; atual.slug = perfil.slug;
       persistir();
       return atual;
-    } catch (e) { atual = null; try { localStorage.removeItem(KA.sessao); } catch (e2) {} return null; }
+    } catch (e) {
+      // sem internet: mantém a sessão da agenda salva; só apaga se o servidor recusar
+      const rede = e.codigo === 'offline' || e.codigo === 'servidor_fora' || e.codigo === 'servidor';
+      atual = rede ? s : null;
+      if (!rede) { try { localStorage.removeItem(KA.sessao); } catch (e2) {} }
+      return atual;
+    }
   }
   async function sair() {
     try { await req('/auth/v1/logout', { method: 'POST' }); } catch (e) {}
@@ -1722,24 +1765,44 @@ const SupabaseAuth = (() => {
     if (!p || !p.length) throw new Error('Perfil não encontrado. Rode o schema SQL no seu projeto Supabase.');
     const perfil = p[0], b = perfil.barbearias;
     if (!b) throw new Error('Barbearia não vinculada a este usuário.');
-    return {
+    const out = {
       usuario: { id: perfil.id, barbearia_id: b.id, nome: perfil.nome, email: perfil.email,
         papel: perfil.papel, status: perfil.status, criado_em: perfil.criado_em },
       barbearia: b
     };
+    jset(K.perfil, out);   // guarda para abrir o app mesmo sem internet
+    if (perfil.email) jset(K.ultimoEmail, perfil.email);
+    return out;
+  }
+  /** Perfil salvo da última vez que o servidor confirmou — só vale para o mesmo usuário/barbearia. */
+  function perfilSalvo(sess) {
+    const p = jget(K.perfil, null);
+    if (!p || !p.usuario || !p.barbearia) return null;
+    if (p.usuario.id !== sess.usuario_id || p.barbearia.id !== sess.barbearia_id) return null;
+    return p;
   }
   async function restaurar(sess) {
     if (!sess.token) return null;
-    if (sess.expira_em && Date.now() > sess.expira_em - 60000) {
-      if (!sess.refresh) return null;
-      const r = await Nuvem.req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: sess.refresh } });
-      return await comToken(r);
+    const extraSalvo = { token: sess.token, refresh: sess.refresh, expira_em: sess.expira_em, driver: nome };
+    try {
+      if (sess.expira_em && Date.now() > sess.expira_em - 60000) {
+        if (!sess.refresh) return null;
+        const r = await Nuvem.req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: sess.refresh } });
+        return await comToken(r);
+      }
+      Session.abrir({ id: sess.usuario_id, nome: '', email: '', papel: 'proprietario', status: 'ativo' },
+        { id: sess.barbearia_id, nome: '' }, extraSalvo);
+      const perfil = await perfilAtual();
+      return { usuario: perfil.usuario, barbearia: perfil.barbearia,
+        extra: { token: Session.ativa().token, refresh: Session.ativa().refresh, expira_em: Session.ativa().expira_em, driver: nome } };
+    } catch (e) {
+      // Sem internet / servidor lento: NÃO desloga. Abre com o perfil salvo e sincroniza depois.
+      // Só a recusa do próprio servidor (token revogado/inválido) encerra a sessão.
+      const recusado = e.codigo === 'sessao_expirada' || e.status === 400 || e.status === 401 || e.status === 403;
+      const salvo = perfilSalvo(sess);
+      if (!recusado && salvo) return { usuario: salvo.usuario, barbearia: salvo.barbearia, extra: extraSalvo, offline: true };
+      throw e;
     }
-    Session.abrir({ id: sess.usuario_id, nome: '', email: '', papel: 'proprietario', status: 'ativo' },
-      { id: sess.barbearia_id, nome: '' }, { token: sess.token, refresh: sess.refresh, expira_em: sess.expira_em, driver: nome });
-    const perfil = await perfilAtual();
-    return { usuario: perfil.usuario, barbearia: perfil.barbearia,
-      extra: { token: sess.token, refresh: sess.refresh, expira_em: sess.expira_em, driver: nome } };
   }
   async function sair() { try { await Nuvem.req('/auth/v1/logout', { method: 'POST' }); } catch (e) {} }
   return { nome, cadastrar, entrar, restaurar, sair, perfilAtual };
@@ -1756,6 +1819,7 @@ const Auth = (() => {
   }
   async function entrar(email, senha) {
     const r = await driver().entrar(email, senha);
+    jset(K.ultimoEmail, (email || '').trim().toLowerCase());
     Session.abrir(r.usuario, r.barbearia, r.extra || { driver: driver().nome });
     await Repo.iniciar({});
     return r;
@@ -1772,7 +1836,13 @@ const Auth = (() => {
       Session.abrir(r.usuario, r.barbearia, r.extra || { driver: d.nome });
       await Repo.iniciar({});
       return r;
-    } catch (e) { Session.fechar(); return null; }
+    } catch (e) {
+      // falha de rede não apaga a sessão salva: na próxima abertura com internet ela volta sozinha
+      const rede = e.codigo === 'offline' || e.codigo === 'servidor_fora' || e.codigo === 'servidor';
+      Session.fechar();
+      if (rede) { try { jset(K.sessao, sess); } catch (e2) {} }
+      return null;
+    }
   }
   async function sair() {
     try { await driver().sair(); } catch (e) {}
@@ -4024,6 +4094,11 @@ const AuthUI = (() => {
     el('nav').classList.add('hidden');
     trocar(modo || 'login');
     pintarModo();
+    // quem já entrou neste aparelho não precisa redigitar o e-mail
+    if ((modo || 'login') === 'login' && !el('lgEmail').value) {
+      const ult = jget(K.ultimoEmail, '');
+      if (ult) { el('lgEmail').value = ult; setTimeout(() => { try { el('lgSenha').focus(); } catch (e) {} }, 50); }
+    }
   }
   function esconder() {
     el('auth').classList.add('hidden');
@@ -4557,17 +4632,20 @@ const App = (() => {
       if (Pin.definido()) Pin.mostrar('verify', { aoConcluir: () => { UI.ir('inicio'); atalhoDaUrl(); } });
       else { AuthUI.esconder(); UI.ir('inicio'); atalhoDaUrl(); }
     } else {
-      AuthUI.mostrar('cadastro');
+      // aparelho que já teve conta → tela de ENTRAR (não de cadastro), com o e-mail preenchido
+      AuthUI.mostrar(jget(K.ultimoEmail, '') ? 'login' : 'cadastro');
     }
   }
 
   async function iniciar() {
     ligarEventos();
+    try { const ult = jget(K.ultimoEmail, ''); if (ult && !el('lgEmail').value) el('lgEmail').value = ult; } catch (e) {}
     manifesto();
     Instalar.iniciar();
     // Voltou do link "Esqueci minha senha" do e-mail? Mostra a tela de senha nova antes de tudo.
     const retornoLink = Recuperacao.lerUrl();
     sessaoRestaurada = retornoLink ? null : await Auth.restaurar();
+    if (sessaoRestaurada && sessaoRestaurada.offline) setTimeout(() => { try { toast('Sem internet: abrindo com os dados do aparelho. Sincroniza quando voltar.', true); } catch (e) {} }, 800);
     // Agenda é independente do login financeiro: tenta restaurar em paralelo,
     // sem bloquear a entrada no app nem falhar o boot se estiver offline.
     AgendaCloud.restaurar().catch(() => null).then(() => { atualizarCardAgendaInicio(); });
