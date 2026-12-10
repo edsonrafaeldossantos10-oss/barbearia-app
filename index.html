@@ -12,12 +12,21 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
 <style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+
 /* ============================================================
    TOKENS
    ============================================================ */
@@ -44,7 +53,7 @@
 
   --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px;
   --sp:16px;
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
   --safe-t:env(safe-area-inset-top,0px);
 }
@@ -417,6 +426,8 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
   display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--in);border:1px solid var(--hair)}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .avatar-lg{width:78px;height:78px;border-radius:22px;font-size:28px}
+.avatar{font-family:var(--font-titulo)!important;font-weight:700}
+#nomeNegocio{text-transform:none;font-size:25px;letter-spacing:.1px}
 
 /* faixa de instalação */
 .instalarfaixa{display:flex;align-items:center;gap:11px;background:var(--in-soft);
@@ -453,21 +464,22 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
   --ouro:linear-gradient(180deg,#e2c15a 0%,#c9a227 55%,#a8871f 100%);
   --ouro-claro:#e2c15a;
   --tinta:#111111;              /* texto escuro sobre dourado */
-  --font-titulo:"Oswald","Bebas Neue","Arial Narrow",Impact,sans-serif;
-  --polo:repeating-linear-gradient(-45deg,#c8342b 0 8px,#ffffff 8px 16px,#24508f 16px 24px,#ffffff 24px 32px);
+  --font-titulo:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-num:"Inter",system-ui,sans-serif;
+  --polo:linear-gradient(90deg,rgba(201,162,39,0),#c9a227 30%,#e2c15a 50%,#c9a227 70%,rgba(201,162,39,0));
 }
 body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 62%) no-repeat,var(--bg)}
 
-/* títulos com cara de letreiro de barbearia */
+/* títulos: serifada elegante (Playfair) · rótulos e números: Inter */
 .topbar h1,.sheet h2,#auth .brand h1,#lock h1,#telaInstalar h1{
-  font-family:var(--font-titulo);font-weight:600;letter-spacing:1.2px;text-transform:uppercase}
-.topbar h1{font-size:19px}
-.sheet h2{font-size:19px}
-.card-title,.hero .label,.field > label,.stat .k,.dayhead .d{font-family:var(--font-titulo);font-weight:500;letter-spacing:1.6px}
+  font-family:var(--font-titulo);font-weight:700;letter-spacing:.2px;text-transform:none}
+.topbar h1{font-size:24px}
+.sheet h2{font-size:23px}
+.card-title,.hero .label,.field > label,.stat .k,.dayhead .d{font-family:var(--font);font-weight:600;letter-spacing:1.1px;font-size:11.5px}
 
 /* cartão principal: faixa do poste + tesoura de marca d'água */
 .hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#212121 0%,#161616 70%);border-color:rgba(201,162,39,.24)}
-.hero::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--polo);opacity:.9}
+.hero::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--polo);opacity:.9}
 .hero::after{content:'';position:absolute;right:-18px;bottom:-22px;width:150px;height:150px;opacity:.07;pointer-events:none;
   background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1d08a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12'/%3E%3C/svg%3E")}
 .hero > *{position:relative;z-index:1}
@@ -481,17 +493,17 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 .nav button.on{color:var(--ouro-claro)}
 .fab{background:var(--ouro);color:var(--tinta);
   box-shadow:0 8px 26px rgba(0,0,0,.6),0 0 0 5px var(--bg),0 0 26px rgba(201,162,39,.35)}
-.fab span{font-family:var(--font-titulo);letter-spacing:1px}
+.fab span{font-family:var(--font);font-weight:700;letter-spacing:.6px}
 .pindots i.f{background:#c9a227;border-color:#c9a227}
-.amount .num{font-family:var(--font-titulo);font-weight:600;letter-spacing:0}
-.hero .value{font-family:var(--font-titulo);font-weight:600;letter-spacing:0}
+.amount .num{font-family:var(--font-num);font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hero .value{font-family:var(--font-num);font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
 
 /* logo novo (rosto + tesoura + navalha) */
 #auth .brand .logo,#lock .logo{background:none;border:0;padding:0;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.55)}
 #auth .brand .logo{width:92px;height:92px;border-radius:26px}
 #lock .logo{width:84px;height:84px;border-radius:24px}
 #auth .brand .logo img,#lock .logo img{width:100%;height:100%;display:block}
-#auth .brand::after{content:'';display:block;width:84px;height:5px;border-radius:3px;background:var(--polo);margin-top:16px}
+#auth .brand::after{content:'';display:block;width:56px;height:2px;border-radius:2px;background:#c9a227;margin-top:16px}
 #telaInstalar .mark{width:118px;height:118px;border-radius:30px}
 
 /* ícones ilustrados de serviços, produtos e despesas */
@@ -509,6 +521,8 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   transition:transform .12s,border-color .15s,background .15s}
 .tile:active{transform:scale(.93)}
 .tile .ico-tile{width:48px;height:48px;border-radius:15px}
+/* ícones de categoria num tom só (sem arco-íris) */
+.tile .ico-tile{--c:#c9a227!important}
 .tile .ico-tile svg{width:26px;height:26px}
 .tile .tn{font-size:12.5px;font-weight:650;color:var(--text-2);line-height:1.2;max-width:100%;
   overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
@@ -600,7 +614,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   url("fotos/fundo.jpg") center/cover,#161616}
 .hero::after{display:none}
 .card,.stat{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.25)}
-.stat .v{font-family:var(--font-titulo);font-weight:600;letter-spacing:.2px}
+.stat .v{font-family:var(--font-num);font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
 #auth{background:linear-gradient(180deg,rgba(17,17,17,.80),var(--bg) 46%),url("fotos/fundo.jpg") top center/100% auto no-repeat,var(--bg)}
 .sheet-in{background:linear-gradient(180deg,#1f1f1f,#1a1a1a 120px)}
 .nav-in{border-top-color:rgba(201,162,39,.16)}
@@ -1123,7 +1137,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 /* ------------------------------------------------------------------
    0. CONSTANTES E UTILITÁRIOS
 ------------------------------------------------------------------ */
-const APP = { nome: 'Barbearia', versao: '2.6.0', schema: 3 };
+const APP = { nome: 'Barbearia', versao: '2.7.0', schema: 3 };
 const K = {
   contas:  'gtm.contas.v2',       // barbearias + usuários (metadados, sem dados de negócio)
   dados:   id => 'gtm.dados.' + id, // dados de negócio POR barbearia
@@ -2797,7 +2811,7 @@ const UI = (() => {
     if (!Session.ativa() || !Repo.pronto()) return;
     const b = Session.ativa().barbearia, u = Session.ativa().usuario;
     montarFiltros();
-    el('nomeNegocio').textContent = (b.nome || 'Barbearia').toUpperCase();
+    el('nomeNegocio').textContent = (b.nome || 'Barbearia');
     el('saudacao').textContent = saudacao() + (u.nome ? ', ' + u.nome.split(' ')[0] : '');
     pintarAvatar(el('avatarTop'), b);
     const t = estado.tela;
