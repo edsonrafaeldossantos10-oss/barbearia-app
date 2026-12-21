@@ -44,7 +44,7 @@ self.addEventListener('install', ev => {
 self.addEventListener('activate', ev => {
   ev.waitUntil((async () => {
     const nomes = await caches.keys();
-    await Promise.all(nomes.filter(n => n !== CACHE).map(n => caches.delete(n)));
+    await Promise.all(nomes.filter(n => n !== CACHE && n.startsWith('barbearia-')).map(n => caches.delete(n)));
     await self.clients.claim();
   })());
 });
