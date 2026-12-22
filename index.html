@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,34 +10,33 @@
 <meta name="apple-mobile-web-app-title" content="Barbearia Nova">
 <title>Barbearia · Gestão</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
 <style>
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
 
 /* ============================================================
    TOKENS
    ============================================================ */
 :root{
   --bg:#111111;
-  --surface:#1d1d1d;
-  --surface-2:#242424;
-  --surface-3:#303030;
+  --surface:#1b1b1b;
+  --surface-2:#262626;
+  --surface-3:#343434;
   --text:#ffffff;
   --text-2:#d6d6d6;
-  --muted:#a0a0a0;
+  --muted:#a8a8a8;
   --grid:#2a2a2a;
   --baseline:#3a3a3a;
   --hair:rgba(255,255,255,0.10);
@@ -45,13 +44,13 @@
   /* semântica financeira — usada na UI E nos gráficos */
   --in:#c9a227;        /* entradas / faturamento  (slot 1) — dourado da barbearia */
   --in-soft:rgba(201,162,39,0.14);
-  --out:#d9503f;       /* saídas / despesas       (slot 2) — vermelho do poste de barbeiro */
+  --out:#e8604d;       /* saídas / despesas       (slot 2) — vermelho do poste de barbeiro */
   --out-soft:rgba(217,80,63,0.14);
-  --good:#0ca30c;
-  --bad:#d03b3b;
+  --good:#46b96b;
+  --bad:#f0685e;
   --warn:#fab219;
 
-  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px;
+  --r-sm:8px; --r-md:10px; --r-lg:14px; --r-xl:14px;
   --sp:16px;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
@@ -458,54 +457,13 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
 @media print{ .nav,.fab{display:none} }
 
 /* ============================================================
-   TEMA BARBEARIA — dourado, madeira escura e o poste de barbeiro
+   TEMA BARBEARIA — ver DESIGN.md
    ============================================================ */
 :root{
-  --ouro:linear-gradient(180deg,#e2c15a 0%,#c9a227 55%,#a8871f 100%);
-  --ouro-claro:#e2c15a;
-  --tinta:#111111;              /* texto escuro sobre dourado */
-  --font-titulo:"Playfair Display",Georgia,"Times New Roman",serif;
-  --font-num:"Inter",system-ui,sans-serif;
-  --polo:linear-gradient(90deg,rgba(201,162,39,0),#c9a227 30%,#e2c15a 50%,#c9a227 70%,rgba(201,162,39,0));
+  --ouro:#d4ad35; --ouro-claro:#e2c15a; --tinta:#111111; --osso:#f3ecdd;
+  --font-titulo:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --polo:repeating-linear-gradient(-45deg,#f3ecdd 0 9px,#c43a2d 9px 18px,#f3ecdd 18px 27px,#2c4a86 27px 36px);
 }
-body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 62%) no-repeat,var(--bg)}
-
-/* títulos: serifada elegante (Playfair) · rótulos e números: Inter */
-.topbar h1,.sheet h2,#auth .brand h1,#lock h1,#telaInstalar h1{
-  font-family:var(--font-titulo);font-weight:700;letter-spacing:.2px;text-transform:none}
-.topbar h1{font-size:24px}
-.sheet h2{font-size:23px}
-.card-title,.hero .label,.field > label,.stat .k,.dayhead .d{font-family:var(--font);font-weight:600;letter-spacing:1.1px;font-size:11.5px}
-
-/* cartão principal: faixa do poste + tesoura de marca d'água */
-.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#212121 0%,#161616 70%);border-color:rgba(201,162,39,.24)}
-.hero::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--polo);opacity:.9}
-.hero::after{content:'';position:absolute;right:-18px;bottom:-22px;width:150px;height:150px;opacity:.07;pointer-events:none;
-  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1d08a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12'/%3E%3C/svg%3E")}
-.hero > *{position:relative;z-index:1}
-.card,.stat,.item,.catrow{background:linear-gradient(180deg,#1f1f1f,#1a1a1a)}
-
-/* botões e destaques em dourado */
-.btn-primary,.btn-in{background:var(--ouro);color:var(--tinta);box-shadow:0 6px 20px rgba(201,162,39,.18)}
-.chip.on,.chip.on.in,.perfilter button.on{background:var(--ouro);color:var(--tinta);border-color:#c9a227}
-.instalarfaixa .ic,.instalarfaixa .acao{color:var(--tinta)}
-.segmented button.on{background:var(--surface-3);color:var(--ouro-claro)}
-.nav button.on{color:var(--ouro-claro)}
-.fab{background:var(--ouro);color:var(--tinta);
-  box-shadow:0 8px 26px rgba(0,0,0,.6),0 0 0 5px var(--bg),0 0 26px rgba(201,162,39,.35)}
-.fab span{font-family:var(--font);font-weight:700;letter-spacing:.6px}
-.pindots i.f{background:#c9a227;border-color:#c9a227}
-.amount .num{font-family:var(--font-num);font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
-.hero .value{font-family:var(--font-num);font-weight:800;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
-
-/* logo novo (rosto + tesoura + navalha) */
-#auth .brand .logo,#lock .logo{background:none;border:0;padding:0;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.55)}
-#auth .brand .logo{width:92px;height:92px;border-radius:26px}
-#lock .logo{width:84px;height:84px;border-radius:24px}
-#auth .brand .logo img,#lock .logo img{width:100%;height:100%;display:block}
-#auth .brand::after{content:'';display:block;width:56px;height:2px;border-radius:2px;background:#c9a227;margin-top:16px}
-#telaInstalar .mark{width:118px;height:118px;border-radius:30px}
-
 /* ícones ilustrados de serviços, produtos e despesas */
 .ico-tile{--c:#c9a227;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--c);
   background:var(--surface-2);background:color-mix(in srgb,var(--c) 17%,transparent);
@@ -609,16 +567,152 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 .quando .on{background:var(--ouro);color:var(--tinta);border-color:#c9a227;font-weight:750}
 #qInfo:not(:empty){color:var(--ouro-claro);font-weight:600;font-size:12.5px}
 
-/* ---------- ACABAMENTO SOFISTICADO ---------- */
-.hero{background:linear-gradient(160deg,rgba(24,24,24,.66) 0%,rgba(17,17,17,.9) 72%),
-  url("fotos/fundo.jpg") center/cover,#161616}
-.hero::after{display:none}
-.card,.stat{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.25)}
-.stat .v{font-family:var(--font-num);font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-#auth{background:linear-gradient(180deg,rgba(17,17,17,.80),var(--bg) 46%),url("fotos/fundo.jpg") top center/100% auto no-repeat,var(--bg)}
-.sheet-in{background:linear-gradient(180deg,#1f1f1f,#1a1a1a 120px)}
-.nav-in{border-top-color:rgba(201,162,39,.16)}
-@media (prefers-reduced-motion:reduce){ .tile.on .ico-tile,.tile.foto.on .ft img{animation:none} }
+/* ---------- TIPOGRAFIA ---------- */
+.topbar h1,.sheet h2,#auth .brand h1,#lock h1,#telaInstalar h1{
+  font-family:var(--font-titulo);font-weight:700;letter-spacing:0;line-height:1.05;text-transform:none}
+.topbar h1{font-size:32px}
+.sheet h2{font-size:28px}
+#auth .brand h1,#lock h1{font-size:32px}
+#telaInstalar h1{font-size:44px}
+#nomeNegocio{font-size:30px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{font-family:var(--font-titulo);font-weight:700;font-size:19px;border-radius:var(--r-md)}
+.avatar img{border-radius:var(--r-md)}
+.avatar-lg{font-size:38px;border-radius:var(--r-lg)}
+.card-title{font-family:var(--font-titulo);font-size:22px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text);line-height:1.1}
+.topbar .sub,.hero .label,.stat .k,.field > label,.rotulo,.dayhead .d,.agresumo .l,.cm-head,.cm-tag,.pill,.modechip,table.dt th,.tooltip .tt-t{
+  text-transform:none;letter-spacing:0}
+.topbar .sub{font-size:13.5px;color:var(--text-2)}
+.hero .label{font-size:14.5px;font-weight:500;color:var(--osso)}
+.stat .k{font-size:13px;font-weight:500}
+.field > label,.rotulo{display:block;font-size:13.5px;font-weight:600;color:var(--text-2);margin-bottom:8px}
+.dayhead .d{font-size:14px;font-weight:600}
+.pill,.modechip,.agresumo .l{font-size:12px;font-weight:600}
+.hint{font-size:13px}
+.inp{font-size:16px;border-color:rgba(255,255,255,.16)}
+.stat .v,.agresumo .n,.proximo .hr,.amount .num,.hero .value,.item .amt,.keypad button{
+  font-family:var(--font-titulo);font-variant-numeric:tabular-nums;letter-spacing:0}
+.stat .v{font-size:30px;font-weight:600;margin-top:4px}
+.stat .m{font-size:12.5px}
+.agresumo .n{font-size:32px;font-weight:600;line-height:1}
+.proximo .hr{font-size:30px;font-weight:700}
+.amount .num{font-size:64px;font-weight:700;line-height:1}
+.amount .num.zero{color:#5c5c5c}
+.item .amt{font-size:20px;font-weight:600}
+.keypad button{font-size:26px;font-weight:600;padding:11px 0;min-height:52px}
+
+/* ---------- TOPO COM FOTO (início e despesas) ---------- */
+#s-inicio,#s-despesas{position:relative;isolation:isolate}
+#s-inicio::before,#s-despesas::before{content:'';position:absolute;z-index:-1;inset:0 0 auto;height:calc(var(--safe-t) + 330px);
+  background:linear-gradient(180deg,rgba(17,17,17,.62) 0,rgba(17,17,17,.28) 34%,rgba(17,17,17,.82) 78%,var(--bg) 100%),
+    url("fotos/fundo.jpg") 38% center/cover}
+#s-inicio .iconbtn,#s-inicio .perfilter button:not(.on),#s-despesas .perfilter button:not(.on){background:rgba(30,30,30,.82)}
+.hero{background:none;border:0;border-radius:0;padding:26px 0 18px;margin:0}
+.hero .value{font-size:68px;font-weight:700;line-height:.95;margin-top:4px;white-space:nowrap}
+.hero .delta{display:block;background:none;padding:0;margin-top:12px;font-size:14px;line-height:1.45}
+.hero .delta svg{vertical-align:-2px}
+.hero .delta .cmp{color:var(--text-2)}
+.cmpline{font-size:13.5px;color:var(--text-2)}
+.cmpline b{color:var(--text)}
+
+/* a assinatura visual: a faixa do poste de barbeiro */
+.polo{height:6px;background:var(--polo);margin:0 calc(var(--sp) * -1) 16px}
+
+/* ---------- PAINÉIS ---------- */
+.card{background:var(--surface);border:0;padding:20px 18px}
+.grid2{gap:1px;background:rgba(255,255,255,.12);border-radius:var(--r-lg);overflow:hidden}
+.stat{background:var(--surface);border:0;border-radius:0;padding:15px 16px}
+.item,.catrow{background:none;border:0;border-radius:0;border-bottom:1px solid var(--hair);margin:0;padding:12px 0;min-height:64px}
+.item:last-child,.catrow:last-child{border-bottom:0}
+.item:active,.catrow:active{background:var(--surface-2)}
+#s-ajustes > .item{background:var(--surface);border:0;border-radius:var(--r-lg);padding:14px 16px}
+.card + .item{margin-top:14px}
+#s-ajustes .item + .card{margin-top:0}
+.insight{background:none;border-radius:0;padding:0}
+.insights{gap:16px}
+.insight .tx{font-size:14.5px}
+.foto-th,.item .foto-th.ic,.ico-tile,.item .ic,.item .ic.ico-tile{border-radius:var(--r-sm)}
+.item .foto-th.ic{width:48px;height:48px}
+.catrow .foto-th.catth{width:64px;height:64px;border-radius:var(--r-sm)}
+.catrow .nm{font-size:16px}
+.catrow .pr:not(.vazio){background:none;padding:0;font-family:var(--font-titulo);font-size:21px;font-weight:600}
+.empty b,.chart-empty b{color:var(--text)}
+
+/* ---------- BOTÕES E SELETORES ---------- */
+.btn{border-radius:var(--r-md);font-size:16px;font-weight:700;letter-spacing:0;min-height:54px;padding:14px 18px;text-decoration:none}
+.btn-sm{min-height:46px;padding:11px 16px;font-size:15px}
+.btn-primary,.btn-in{background:var(--ouro);color:var(--tinta)}
+.btn-primary:active,.btn-in:active{background:var(--ouro-claro)}
+.btn-out{color:var(--tinta)}
+.btn-ghost{background:var(--surface-2);color:var(--text)}
+.iconbtn{width:44px;height:44px}
+.iconbtn svg{width:20px;height:20px}
+.perfilter button,.chip{min-height:44px;font-size:14px;font-weight:600}
+.perfilter button{padding:9px 13px}
+.perfilter button.on,.chip.on,.chip.on.in,.quando .on{background:var(--ouro);color:var(--tinta);border-color:var(--ouro);font-weight:700}
+.chip.on.out{color:var(--tinta)}
+.segmented{border-radius:var(--r-md)}
+.segmented button{border-radius:7px;min-height:42px;font-size:14.5px}
+.segmented button.on{background:var(--surface-3);color:var(--ouro-claro)}
+.quando > button,.quando .outro{border-radius:var(--r-md);min-height:44px}
+.disclose,#auth .switch button,#lock .lnk,#telaInstalar .lnk2{min-height:44px;font-size:14px}
+.choice button{border-radius:var(--r-lg);border:0;font-size:18px;letter-spacing:0;padding:26px 12px}
+.choice .c-in{background:var(--ouro);color:var(--tinta)}
+.choice .c-out{background:var(--surface-3);color:var(--text)}
+.choice .c-out .circ{background:var(--out)}
+.choice .c-in .circ svg{color:var(--ouro)}
+.choice .c-alt{font-size:15px;color:var(--text);min-height:54px}
+.pindots i.f{background:var(--ouro);border-color:var(--ouro)}
+:focus-visible{outline:2px solid var(--ouro-claro);outline-offset:2px}
+.inp:focus{border-color:var(--ouro-claro)}
+
+/* fotos dos itens no lançamento */
+.tile,.tile.foto{border-radius:var(--r-md);box-shadow:none}
+.tile.foto .tn{font-size:14px;color:var(--text)}
+.tile.foto .tp{font-family:var(--font-titulo);font-size:16px;font-weight:600;border:0;border-radius:6px;padding:2px 7px;background:rgba(17,17,17,.86);backdrop-filter:none;-webkit-backdrop-filter:none}
+.tile.foto.on{box-shadow:0 0 0 3px var(--ouro)}
+.tile.foto.on.out{box-shadow:0 0 0 3px var(--out)}
+.cm-qtd button{width:44px;height:44px}
+
+/* ---------- MENU INFERIOR ---------- */
+.nav-in{align-items:center;background:#161616;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px 6px calc(6px + var(--safe-b))}
+.nav button{font-size:12px;font-weight:500;letter-spacing:0;min-height:52px;justify-content:center}
+.nav button.on{color:var(--ouro-claro);font-weight:600}
+.nav .fabslot{height:52px}
+.nav .fab{top:-28px;left:50%;transform:translateX(-50%);width:60px;height:60px;min-height:0;padding:0;border-radius:50%;
+  background:var(--ouro);color:var(--tinta);box-shadow:0 0 0 5px #161616}
+.nav .fab:active{transform:translateX(-50%) scale(.94)}
+.nav .fab svg{width:28px;height:28px}
+.nav .fab span{bottom:-19px;font-size:12px;font-weight:600;letter-spacing:0;color:var(--text)}
+
+/* ---------- PAINEL DE BAIXO, AVISOS ---------- */
+.sheet-in{background:var(--surface);border-top:0;border-radius:18px 18px 0 0}
+.instalarfaixa{background:var(--surface);border:0;padding:14px 40px 14px 14px;flex-wrap:nowrap}
+.instalarfaixa .ic,.instalarfaixa .acao{background:var(--ouro);color:var(--tinta);border-radius:var(--r-sm)}
+.instalarfaixa .acao{min-height:44px}
+.instalarfaixa .fechar{top:0;right:0;width:40px;height:44px}
+#toast{border-radius:var(--r-md);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+
+/* ---------- ENTRADA, PIN E INSTALAÇÃO ---------- */
+#auth,#telaInstalar{background:linear-gradient(180deg,rgba(17,17,17,.42) 0,rgba(17,17,17,.7) 190px,var(--bg) 330px),
+  url("fotos/fundo.jpg") 38% top/auto 330px no-repeat,var(--bg)}
+#auth .brand{align-items:flex-start;margin-bottom:26px}
+#auth .brand p{text-align:left;font-size:15px;color:var(--text-2);line-height:1.5}
+#auth .brand .logo,#lock .logo,#telaInstalar .mark{background:none;border:0;padding:0;overflow:hidden;width:84px;height:84px;border-radius:18px;box-shadow:none}
+#auth .brand .logo{margin-bottom:56px}
+#auth .brand .logo img,#lock .logo img{width:100%;height:100%;display:block}
+#telaInstalar{align-items:flex-start}
+#telaInstalar .box{text-align:left}
+#telaInstalar .mark{margin:0 0 72px}
+#telaInstalar .lead{font-size:17px}
+#telaInstalar .beneficios li{font-size:15px}
+.passos{border:0}
+.passos li{font-size:14.5px}
+
+@media (max-width:360px){
+  .hero .value{font-size:54px} .stat .v{font-size:25px} .stat{padding:14px 12px}
+  .nav button{font-size:11px} #nomeNegocio{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
 </style>
 </head>
 <body>
@@ -640,7 +734,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 
     <button class="btn btn-primary" id="btnInstalarGrande">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-      INSTALAR APLICATIVO
+      Instalar aplicativo
     </button>
     <button class="lnk2" id="btnSemInstalar">Continuar sem instalar</button>
   </div>
@@ -668,7 +762,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
         <button type="button" class="eye" data-eye="lgSenha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
       </div>
     </div>
-    <button class="btn btn-primary" type="submit" id="btnEntrar">ENTRAR</button>
+    <button class="btn btn-primary" type="submit" id="btnEntrar">Entrar</button>
     <div class="switch" style="margin-top:14px"><button type="button" id="lgEsqueci">Esqueci minha senha</button></div>
     <div class="switch">Ainda não tem conta? <button type="button" id="irCadastro">Criar conta</button></div>
   </form>
@@ -686,7 +780,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
       <label for="nsSenha2">Repita a nova senha</label>
       <input class="inp" id="nsSenha2" type="password" autocomplete="new-password" placeholder="digite de novo" required>
     </div>
-    <button class="btn btn-primary" type="submit" id="btnNovaSenha">SALVAR NOVA SENHA</button>
+    <button class="btn btn-primary" type="submit" id="btnNovaSenha">Salvar nova senha</button>
   </form>
 
   <!-- CADASTRO -->
@@ -712,10 +806,10 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
       <p class="hint">Use uma senha que só você saiba. Ela protege os dados do seu negócio.</p>
     </div>
     <div class="row2">
-      <div class="field"><label for="cdCidade">Cidade</label><input class="inp" id="cdCidade" placeholder="Belo Horizonte"></div>
-      <div class="field"><label for="cdTel">Telefone</label><input class="inp" id="cdTel" type="tel" inputmode="tel" placeholder="(31) 90000-0000"></div>
+      <div class="field"><label for="cdCidade">Cidade</label><input class="inp" id="cdCidade" placeholder="Três Corações"></div>
+      <div class="field"><label for="cdTel">Telefone</label><input class="inp" id="cdTel" type="tel" inputmode="tel" placeholder="(35) 90000-0000"></div>
     </div>
-    <button class="btn btn-primary" type="submit" id="btnCriar">CRIAR CONTA</button>
+    <button class="btn btn-primary" type="submit" id="btnCriar">Criar conta</button>
     <div class="switch">Já tem conta? <button type="button" id="irLogin">Entrar</button></div>
   </form>
 
@@ -731,7 +825,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
     <div class="avatar" id="avatarTop"></div>
     <div style="flex:1;min-width:0">
       <div class="sub" id="saudacao">Gestão financeira</div>
-      <h1 id="nomeNegocio">BARBEARIA</h1>
+      <h1 id="nomeNegocio">Barbearia</h1>
     </div>
     <button class="iconbtn" id="btnAjustes" aria-label="Ajustes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -740,9 +834,17 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 
   <div class="perfilter" id="perInicio"></div>
   <div class="row2 hidden" id="rangeInicio" style="margin-bottom:14px">
-    <div><label style="font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:7px">De</label><input type="date" class="inp" id="iDe"></div>
-    <div><label style="font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:7px">Até</label><input type="date" class="inp" id="iAte"></div>
+    <div><label class="rotulo">De</label><input type="date" class="inp" id="iDe"></div>
+    <div><label class="rotulo">Até</label><input type="date" class="inp" id="iAte"></div>
   </div>
+
+  <div class="hero">
+    <div class="label" id="hResLabel">Resultado do período</div>
+    <div class="value" id="hResultado">R$ 0,00</div>
+    <div id="hDelta"></div>
+    <div class="cmpline" id="hCmp"></div>
+  </div>
+  <div class="polo" aria-hidden="true"></div>
 
   <div class="instalarfaixa hidden" id="faixaInstalar">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
@@ -754,20 +856,13 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   <div class="card hidden" id="cardVazio" style="text-align:center;margin-bottom:12px">
     <h3 class="card-title" style="margin-bottom:8px">Tudo pronto para começar</h3>
     <p style="font-size:13.5px;color:var(--text-2);line-height:1.55;margin:0 0 4px">
-      Toque no botão <b>LANÇAR</b> e registre a primeira entrada.<br>Leva menos de 30 segundos.</p>
+      Toque no botão <b>Lançar</b> e registre a primeira entrada.<br>Leva menos de 30 segundos.</p>
     <button class="btn btn-ghost btn-sm" id="btnDemoVazio">Ver como fica com dados de exemplo</button>
-  </div>
-
-  <div class="hero">
-    <div class="label" id="hResLabel">Resultado do período</div>
-    <div class="value" id="hResultado">R$ 0,00</div>
-    <div id="hDelta"></div>
-    <div class="cmpline" id="hCmp"></div>
   </div>
 
   <div class="grid2">
     <div class="stat"><div class="k"><span class="dot" style="background:var(--in)"></span>Faturamento</div><div class="v in" id="hFat">R$ 0,00</div><div class="m" id="hFatM">—</div></div>
-    <div class="stat tap" id="cardDespesas"><div class="k"><span class="dot" style="background:var(--out)"></span>Despesas</div><div class="v out" id="hDesp">R$ 0,00</div><div class="m" id="hDespM">ver detalhes →</div></div>
+    <div class="stat tap" id="cardDespesas"><div class="k"><span class="dot" style="background:var(--out)"></span>Despesas</div><div class="v out" id="hDesp">R$ 0,00</div><div class="m" id="hDespM">ver detalhes</div></div>
     <div class="stat tap" id="cardAtend"><div class="k">Atendimentos</div><div class="v" id="hAtend">0</div><div class="m" id="hAtendM">—</div></div>
     <div class="stat"><div class="k">Ticket médio</div><div class="v" id="hTicket">R$ 0,00</div><div class="m" id="hTicketM">—</div></div>
   </div>
@@ -828,7 +923,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
     <div class="stat"><div class="k">Atendimentos</div><div class="v" id="aQtd">0</div><div class="m" id="aQtdM">—</div></div>
     <div class="stat"><div class="k">Ticket médio</div><div class="v" id="aTicket">R$ 0,00</div><div class="m" id="aTicketM">por atendimento</div></div>
   </div>
-  <button class="btn btn-in" id="btnNovoAtend" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>REGISTRAR ATENDIMENTO</button>
+  <button class="btn btn-in" id="btnNovoAtend" style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Registrar atendimento</button>
   <div class="card" style="margin-top:16px"><h3 class="card-title">Qual serviço vende mais</h3><div class="hbar" id="aServ"></div></div>
   <div class="card"><h3 class="card-title">Por forma de pagamento</h3><div class="hbar" id="aPag"></div></div>
   <div class="card"><h3 class="card-title">Registros</h3><div id="aLista"></div></div>
@@ -859,7 +954,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
       <p style="font-size:13.5px;color:var(--text-2);line-height:1.55;margin:0 0 16px">
         Ative para receber pedidos de agendamento pelo seu link público, direto aqui no painel — você aprova ou rejeita cada um.
       </p>
-      <button class="btn btn-primary btn-sm" id="btnAgendaAtivar" style="margin-top:0">ATIVAR AGENDAMENTO ONLINE</button>
+      <button class="btn btn-primary btn-sm" id="btnAgendaAtivar" style="margin-top:0">Ativar agendamento online</button>
     </div>
   </div>
 
@@ -877,7 +972,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
     <div class="card">
       <h3 class="card-title">Serviços e horários</h3>
       <button class="item" id="linkServicos" style="margin-bottom:8px">
-        <span class="ic in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><circle cx="12" cy="18" r="3"/></svg></span>
+        <span class="ic in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></span>
         <span class="mid"><span class="t1">Serviços</span><span class="t2" id="servResumo">nome, preço e duração</span></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex:none"><path d="M9 18l6-6-6-6"/></svg>
       </button>
@@ -915,7 +1010,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   <div id="agServLista"></div>
   <button class="btn btn-primary" id="btnNovoServico">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    ADICIONAR SERVIÇO
+    Adicionar serviço
   </button>
 </section>
 
@@ -924,8 +1019,8 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   <div class="topbar"><h1>Relatórios</h1></div>
   <div class="perfilter" id="perRel"></div>
   <div class="row2 hidden" id="rangeRel" style="margin-bottom:14px">
-    <div><label style="font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:7px">De</label><input type="date" class="inp" id="dtDe"></div>
-    <div><label style="font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:7px">Até</label><input type="date" class="inp" id="dtAte"></div>
+    <div><label class="rotulo">De</label><input type="date" class="inp" id="dtDe"></div>
+    <div><label class="rotulo">Até</label><input type="date" class="inp" id="dtAte"></div>
   </div>
   <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;font-weight:600" id="rPeriodoLbl"></div>
 
@@ -959,8 +1054,8 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   <div class="card">
     <div class="field" style="margin-top:0"><label for="pfNome">Nome da barbearia</label><input class="inp" id="pfNome" placeholder="Barbearia do João"></div>
     <div class="field"><label for="pfProp">Nome do proprietário</label><input class="inp" id="pfProp" placeholder="João Silva"></div>
-    <div class="field"><label for="pfTel">Telefone</label><input class="inp" id="pfTel" type="tel" inputmode="tel" placeholder="(31) 90000-0000"></div>
-    <div class="field"><label for="pfCidade">Cidade</label><input class="inp" id="pfCidade" placeholder="Belo Horizonte"></div>
+    <div class="field"><label for="pfTel">Telefone</label><input class="inp" id="pfTel" type="tel" inputmode="tel" placeholder="(35) 90000-0000"></div>
+    <div class="field"><label for="pfCidade">Cidade</label><input class="inp" id="pfCidade" placeholder="Três Corações"></div>
     <button class="btn btn-primary btn-sm" id="btnSalvarPerfil">Salvar perfil</button>
   </div>
   <div class="card">
@@ -992,7 +1087,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 
   <button class="btn btn-primary" id="btnNovoItem">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    ADICIONAR ITEM
+    Adicionar item
   </button>
   <p class="hint" style="text-align:center;margin-top:14px">Apagar um item não apaga o histórico: os lançamentos antigos continuam do mesmo jeito nos relatórios.</p>
 </section>
@@ -1013,7 +1108,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   <div class="card hidden" id="cardInstalar">
     <h3 class="card-title">Instalar no celular</h3>
     <p class="hint" id="instalarTxt" style="margin-top:0"></p>
-    <button class="btn btn-primary btn-sm hidden" id="btnInstalar">INSTALAR APLICATIVO</button>
+    <button class="btn btn-primary btn-sm hidden" id="btnInstalar">Instalar aplicativo</button>
   </div>
 
   <div class="card">
@@ -1077,10 +1172,10 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 <!-- ================= NAV ================= -->
 <nav class="nav hidden" id="nav"><div class="nav-in">
   <button data-nav="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Início</button>
-  <button data-nav="atendimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><circle cx="12" cy="18" r="3"/></svg>Serviços</button>
+  <button data-nav="atendimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Serviços</button>
   <div class="fabslot"><button class="fab" id="btnLancar" aria-label="Lançar movimento">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    <span>LANÇAR</span></button></div>
+    <span>Lançar</span></button></div>
   <button data-nav="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</button>
   <button data-nav="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V9M12 16V5M17 16v-4M4 20h16"/></svg>Relatórios</button>
 </div></nav>
@@ -1093,9 +1188,9 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
   <h2>Lançar movimento</h2>
   <p class="sh-sub">O que você quer registrar?</p>
   <div class="choice">
-    <button class="c-in" id="chEntrada"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>ENTRADA</button>
-    <button class="c-out" id="chSaida"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg></span>SAÍDA</button>
-    <button class="c-alt" id="chAtend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><circle cx="12" cy="18" r="3"/></svg>Registrar atendimento (entrada de serviço)</button>
+    <button class="c-in" id="chEntrada"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Entrada</button>
+    <button class="c-out" id="chSaida"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg></span>Saída</button>
+    <button class="c-alt" id="chAtend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Registrar atendimento</button>
   </div>
 </div></div>
 
@@ -1137,7 +1232,7 @@ body{background:radial-gradient(130% 55% at 50% -12%,#1e1e1e 0,rgba(17,17,17,0) 
 /* ------------------------------------------------------------------
    0. CONSTANTES E UTILITÁRIOS
 ------------------------------------------------------------------ */
-const APP = { nome: 'Barbearia', versao: '2.7.0', schema: 3 };
+const APP = { nome: 'Barbearia', versao: '2.8.0', schema: 3 };
 const K = {
   contas:  'gtm.contas.v2',       // barbearias + usuários (metadados, sem dados de negócio)
   dados:   id => 'gtm.dados.' + id, // dados de negócio POR barbearia
@@ -1206,7 +1301,7 @@ function mesAnterior(k) { const [a, m] = k.split('-').map(Number); return m === 
 function diasNoMes(k) { const [a, m] = k.split('-').map(Number); return new Date(a, m, 0).getDate(); }
 function vibrar(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
 function soDigitos(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
-/** Formata telefone brasileiro enquanto se digita: (31) 90000-0000 */
+/** Formata telefone brasileiro enquanto se digita: (35) 90000-0000 */
 function mascaraTelefone(v) {
   const d = soDigitos(v).slice(0, 11);
   if (!d) return '';
@@ -1568,7 +1663,7 @@ const AgendaCloud = (() => {
   function vinculada() { return !!(atual && atual.barbearia_id); }
   function barbeariaId() { return atual && atual.barbearia_id; }
   function slug() { return atual && atual.slug; }
-  function linkPublico() { return atual && atual.slug ? (SITE_BASE + '/agendar/' + atual.slug) : ''; }
+  function linkPublico() { return atual && atual.slug ? (SITE_BASE + '/agendar.html?slug=' + encodeURIComponent(atual.slug)) : ''; }
 
   return { req, criar, entrar, restaurar, sair, recuperarSenha, ativa, vinculada, barbeariaId, slug, linkPublico };
 })();
@@ -2613,7 +2708,7 @@ const Insights = (() => {
     const ra = Calc.resumo(per.ant.de, per.ant.ate);
     const out = [];
     if (!r.movs.length) {
-      out.push({ t: 'info', tx: 'Nenhum lançamento em <b>' + esc(per.lbl.toLowerCase()) + '</b>. Toque em LANÇAR para começar.' });
+      out.push({ t: 'info', tx: 'Nenhum lançamento em <b>' + esc(per.lbl.toLowerCase()) + '</b>. Toque em Lançar para começar.' });
       return out;
     }
     const v = Calc.variacao(r.faturamento, ra.faturamento);
@@ -2781,7 +2876,12 @@ const UI = (() => {
         };
       }
       const sel = estado[chave];
-      c.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === sel));
+      c.querySelectorAll('button').forEach(b => {
+        const on = b.dataset.p === sel;
+        b.classList.toggle('on', on);
+        // mantém o período escolhido inteiro à vista na faixa rolável
+        if (on && c.clientWidth) c.scrollLeft = b.offsetLeft - c.offsetLeft - (c.clientWidth - b.offsetWidth) / 2;
+      });
     });
     // campos de data personalizada
     const mostraI = estado.per === 'custom';
@@ -2839,7 +2939,7 @@ const UI = (() => {
   /* ---------- INÍCIO ---------- */
   function renderInicio() {
     const p = periodo(), r = Calc.resumo(p.de, p.ate), ra = Calc.resumo(p.ant.de, p.ant.ate);
-    el('hResLabel').textContent = 'Resultado · ' + p.lbl;
+    el('hResLabel').textContent = 'Resultado de ' + p.lbl.replace(/^./, c => c.toLowerCase());
     const hv = el('hResultado');
     hv.textContent = brl(r.resultado);
     hv.className = 'value ' + (r.resultado < 0 ? 'neg' : 'pos');
@@ -2851,9 +2951,9 @@ const UI = (() => {
     el('hFat').textContent = brlCard(r.faturamento);
     el('hFatM').textContent = ra.faturamento ? 'anterior: ' + brl(ra.faturamento) : (r.diasTrabalhados ? r.diasTrabalhados + (r.diasTrabalhados === 1 ? ' dia com venda' : ' dias com venda') : '—');
     el('hDesp').textContent = brlCard(r.despesas);
-    el('hDespM').textContent = ra.despesas ? 'anterior: ' + brl(ra.despesas) : 'ver detalhes →';
+    el('hDespM').textContent = ra.despesas ? 'anterior: ' + brl(ra.despesas) : 'ver detalhes';
     el('hAtend').textContent = r.atendimentos;
-    el('hAtendM').textContent = ra.atendimentos ? 'anterior: ' + ra.atendimentos : 'ver detalhes →';
+    el('hAtendM').textContent = ra.atendimentos ? 'anterior: ' + ra.atendimentos : 'ver detalhes';
     el('hTicket').textContent = brlCard(r.ticket);
     el('hTicketM').textContent = r.mediaDiaria ? brl(r.mediaDiaria) + '/dia' : '—';
 
@@ -2889,7 +2989,7 @@ const UI = (() => {
       alert:'<path d="M12 9v4M12 17h.01M10.3 3.9L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
       money:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
       card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
-      cut:'<path d="M6 3v6a6 6 0 0 0 12 0V3"/><circle cx="12" cy="18" r="3"/>',
+      cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>',
       ticket:'<path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/>',
       info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>'
     }[t] || '<circle cx="12" cy="12" r="9"/>';
@@ -2911,7 +3011,7 @@ const UI = (() => {
   function listaAgrupada(cont, movs) {
     if (!movs.length) {
       cont.innerHTML = `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
-        <p>Nenhum lançamento neste filtro.<br>Toque no botão <b>LANÇAR</b> para registrar.</p></div>`;
+        <p>Nenhum lançamento neste filtro.<br>Toque no botão <b>Lançar</b> para registrar.</p></div>`;
       return;
     }
     const grupos = new Map();
@@ -3044,7 +3144,7 @@ const UI = (() => {
     const itens = abaCat === 'saida' ? Catalogo.listar('saida') : Catalogo.listar('entrada', abaCat);
     const c = el('catLista');
     if (!itens.length) {
-      c.innerHTML = `<div class="chart-empty">Nenhum item aqui ainda. Toque em ADICIONAR ITEM.</div>`;
+      c.innerHTML = `<div class="chart-empty">Nenhum item aqui ainda. Toque em Adicionar item.</div>`;
       return;
     }
     c.innerHTML = itens.map(i => `
@@ -3135,7 +3235,7 @@ const UI = (() => {
     try { itens = await AgendaRepo.servicosListar(); } catch (e) { toast('Não foi possível carregar os serviços.', true); }
     const c = el('agServLista');
     if (!itens.length) {
-      c.innerHTML = `<div class="chart-empty">Nenhum serviço cadastrado ainda. Toque em ADICIONAR SERVIÇO.</div>`;
+      c.innerHTML = `<div class="chart-empty">Nenhum serviço cadastrado ainda. Toque em Adicionar serviço.</div>`;
     } else {
       c.innerHTML = itens.map(s => `
         <button class="catrow" data-serv="${esc(s.id)}" style="${s.ativo ? '' : 'opacity:.5'}">
@@ -3203,7 +3303,7 @@ async function atualizarCardAgendaInicio() {
   if (!AgendaCloud.vinculada()) {
     body.innerHTML = `<p style="font-size:13.5px;color:var(--text-2);line-height:1.5;margin:0 0 12px">
       Ative o agendamento online e receba pedidos direto aqui, com um link para compartilhar com seus clientes.</p>
-      <button class="btn btn-primary btn-sm" style="margin-top:0" id="btnCardAgendaAtivar">ATIVAR AGENDAMENTO ONLINE</button>`;
+      <button class="btn btn-primary btn-sm" style="margin-top:0" id="btnCardAgendaAtivar">Ativar agendamento online</button>`;
     const b = el('btnCardAgendaAtivar');
     if (b) b.onclick = () => AgendaForms.vincular();
     return;
@@ -3229,7 +3329,7 @@ async function atualizarCardAgendaInicio() {
       <span class="mid"><span class="t1">${esc(proximo.cliente_nome)}</span><span class="t2">${esc(proximo.servico)} · ${brl(proximo.valor)}</span></span>
       </div>`;
   }
-  html += `<button class="btn btn-ghost btn-sm" style="margin-top:12px" id="btnVerAgendaCard">VER AGENDA</button>`;
+  html += `<button class="btn btn-ghost btn-sm" style="margin-top:12px" id="btnVerAgendaCard">Ver agenda</button>`;
   body.innerHTML = html;
   const b2 = el('btnVerAgendaCard'); if (b2) b2.onclick = () => UI.ir('agenda');
 }
@@ -3295,8 +3395,8 @@ const Forms = (() => {
       </div>
       ${st.tipo === 'entrada' ? `<div class="field"><label>O que foi isso?</label>
         <div class="segmented" id="grupoSel" style="margin-bottom:0">
-          <button type="button" data-g="servico">SERVIÇO</button>
-          <button type="button" data-g="produto">PRODUTO</button>
+          <button type="button" data-g="servico">Serviço</button>
+          <button type="button" data-g="produto">Produto</button>
         </div></div>` : ''}
       <div class="field"><label id="labCats">${st.tipo === 'entrada' ? 'Serviço' : 'Categoria'}</label>
         <div class="tiles" id="cats"></div>
@@ -3304,7 +3404,7 @@ const Forms = (() => {
           <input class="inp" id="niNome" maxlength="40" placeholder="Nome do item">
           <input class="inp" id="niPreco" inputmode="decimal" placeholder="Preço (opcional)">
           <div class="row2" style="margin-top:10px">
-            <button type="button" class="btn btn-primary btn-sm" id="niCriar" style="margin-top:0">CRIAR E USAR</button>
+            <button type="button" class="btn btn-primary btn-sm" id="niCriar" style="margin-top:0">Criar e usar</button>
             <button type="button" class="btn btn-ghost btn-sm" id="niCancelar" style="margin-top:0">Cancelar</button>
           </div>
         </div>
@@ -3314,7 +3414,7 @@ const Forms = (() => {
       <div class="field"><label for="fObs">Observação (opcional)</label><input class="inp" id="fObs" maxlength="140" placeholder="ex.: fornecedor, nome do cliente" value="${esc(st.obs)}"></div>
       <button class="btn btn-${cor}" id="fSalvar" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-        <span id="fSalvarTx">${st.editId ? 'SALVAR ALTERAÇÕES' : (ehAt ? 'REGISTRAR ATENDIMENTO' : (st.tipo === 'entrada' ? 'SALVAR ENTRADA' : 'SALVAR SAÍDA'))}</span>
+        <span id="fSalvarTx">${st.editId ? 'Salvar alterações' : (ehAt ? 'Registrar atendimento' : (st.tipo === 'entrada' ? 'Salvar entrada' : 'Salvar saída'))}</span>
       </button>
       <button class="btn btn-ghost btn-sm" id="fCancelar">Cancelar</button>`;
 
@@ -3592,7 +3692,7 @@ const Forms = (() => {
         ${m.observacao ? `<div class="kv"><span class="k">Observação</span><span class="v" style="font-weight:500">${esc(m.observacao)}</span></div>` : ''}
         ${m.atendimento_id ? `<div class="kv"><span class="k">Atendimento</span><span class="v" style="color:var(--in)">contabilizado</span></div>` : ''}
       </div>
-      <button class="btn btn-primary" id="dEditar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>EDITAR</button>
+      <button class="btn btn-primary" id="dEditar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>Editar</button>
       <div id="dDelArea"><button class="btn btn-danger btn-sm" id="dExcluir">Excluir lançamento</button></div>
       <button class="btn btn-ghost btn-sm" id="dFechar">Fechar</button>`;
     el('dEditar').onclick = () => abrir(m.tipo, m);
@@ -3647,7 +3747,7 @@ const Forms = (() => {
         </div>
         <p class="hint">Fotografe o produto que você vende de verdade — a lata, a garrafa, o boné. A foto fica guardada neste celular.</p>
       </div>` : ''}
-      <button class="btn btn-primary" id="itSalvar">SALVAR</button>
+      <button class="btn btn-primary" id="itSalvar">Salvar</button>
       <div id="itDelArea">${novo ? '' : '<button class="btn btn-danger btn-sm" id="itExcluir">Remover da lista</button>'}</div>
       <button class="btn btn-ghost btn-sm" id="itFechar">Cancelar</button>`;
 
@@ -3733,7 +3833,7 @@ const AgendaForms = (() => {
         <div class="field"><label>Senha</label><input class="inp" id="agSenha" type="password" placeholder="mínimo 6 caracteres"></div>
         ${modo === 'entrar' ? '<button type="button" class="disclose" id="agEsqueci" style="margin-top:10px">Esqueci minha senha</button>' : ''}
         <div id="agLoginMsg"></div>
-        <button class="btn btn-primary" id="agSubmit">${modo === 'criar' ? 'CRIAR AGENDA' : 'ENTRAR'}</button>
+        <button class="btn btn-primary" id="agSubmit">${modo === 'criar' ? 'Criar agenda' : 'Entrar'}</button>
         <button class="btn btn-ghost btn-sm" id="agCancelar">Cancelar</button>`;
       el('agModo').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; modo = b.dataset.m; render(); };
       el('agCancelar').onclick = fecharSheets;
@@ -3777,12 +3877,24 @@ const AgendaForms = (() => {
     const dataFmt = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
     const horaFmt = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 
+    /** Conversa do WhatsApp com o recado pronto. Só abre: quem envia é o barbeiro. */
+    function linkWhats() {
+      let n = soDigitos(a.cliente_whatsapp);
+      if (n.length === 10 || n.length === 11) n = '55' + n;
+      if (n.length < 12 || !['pendente', 'confirmado'].includes(a.status)) return '';
+      const s = Session.ativa(), quem = (s && s.barbearia.nome) || 'barbearia';
+      const oi = 'Olá, ' + String(a.cliente_nome || '').split(' ')[0] + '! Aqui é da ' + quem + '. ';
+      const txt = a.status === 'confirmado'
+        ? oi + 'Lembrete do seu horário: ' + a.servico + ', dia ' + dataFmt + ' às ' + horaFmt + '. Se não puder vir, me avise por aqui.'
+        : oi + 'Recebi seu pedido de ' + a.servico + ' para o dia ' + dataFmt + ' às ' + horaFmt + '.';
+      return 'https://wa.me/' + n + '?text=' + encodeURIComponent(txt);
+    }
     function acoesHTML() {
       if (a.status === 'pendente') return `
-        <button class="btn btn-in" id="agConfirmar">CONFIRMAR</button>
+        <button class="btn btn-in" id="agConfirmar">Confirmar horário</button>
         <button class="btn btn-danger btn-sm" id="agRejeitar">Rejeitar</button>`;
       if (a.status === 'confirmado') return `
-        <button class="btn btn-primary" id="agConcluir">MARCAR CONCLUÍDO</button>
+        <button class="btn btn-primary" id="agConcluir">Marcar como concluído</button>
         <button class="btn btn-ghost btn-sm" id="agNaoCompareceu">Não compareceu</button>
         <button class="btn btn-danger btn-sm" id="agCancelar2">Cancelar agendamento</button>`;
       if (a.status === 'concluido') {
@@ -3790,7 +3902,7 @@ const AgendaForms = (() => {
         return `
           <div class="field" style="margin-top:6px"><label>Valor recebido</label><input class="inp" id="agValorFin" inputmode="decimal" value="${String(a.valor).replace('.', ',')}"></div>
           <div class="field"><label>Forma de pagamento</label><div class="chips" id="agPagFin">${Model.PAGAMENTOS.map(p => `<button type="button" class="chip" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>
-          <button class="btn btn-in" id="agLancar" style="margin-top:14px">REGISTRAR ENTRADA FINANCEIRA</button>`;
+          <button class="btn btn-in" id="agLancar" style="margin-top:14px">Registrar entrada</button>`;
       }
       return '<p class="hint" style="margin:0">Sem ações disponíveis para este status.</p>';
     }
@@ -3807,6 +3919,7 @@ const AgendaForms = (() => {
         ${a.observacao ? `<div class="kv"><span class="k">Observação</span><span class="v" style="text-align:right;max-width:60%">${esc(a.observacao)}</span></div>` : ''}
       </div>
       <div id="agAcoes" style="margin-top:14px">${acoesHTML()}</div>
+      ${linkWhats() ? `<a class="btn btn-ghost btn-sm" id="agWhats" target="_blank" rel="noopener" href="${esc(linkWhats())}">Avisar cliente no WhatsApp</a>` : ''}
       <button class="btn btn-ghost btn-sm" id="agFechar">Fechar</button>`;
 
     let pagamentoSel = Model.PAGAMENTOS[0];
@@ -3865,7 +3978,7 @@ const AgendaForms = (() => {
           <button type="button" data-a="0" class="${item && !item.ativo ? 'on' : ''}">Inativo</button>
         </div>
       </div>
-      <button class="btn btn-primary" id="svSalvar">SALVAR</button>
+      <button class="btn btn-primary" id="svSalvar">Salvar</button>
       ${editId ? '<button class="btn btn-danger btn-sm" id="svExcluir">Desativar serviço</button>' : ''}
       <button class="btn btn-ghost btn-sm" id="svCancelar">Cancelar</button>`;
 
@@ -3939,7 +4052,7 @@ const AgendaForms = (() => {
           </div>
         </div>
         ${[1, 2, 3, 4, 5, 6, 0].map(linhaDia).join('')}
-        <button class="btn btn-primary" id="hzSalvar">SALVAR HORÁRIOS</button>
+        <button class="btn btn-primary" id="hzSalvar">Salvar horários</button>
         <button class="btn btn-ghost btn-sm" id="hzCancelar">Cancelar</button>`;
 
       el('hzAtivoToggle').onclick = () => { ativoAgenda = !ativoAgenda; render(); };
@@ -3993,7 +4106,7 @@ const AgendaForms = (() => {
         </div>
         <div class="row2 hidden" id="blHoras"><input class="inp" type="time" id="blIni" value="12:00"><input class="inp" type="time" id="blFim" value="13:00"></div>
         <div class="field"><label>Motivo (opcional)</label><input class="inp" id="blMotivo" maxlength="60" placeholder="Folga, almoço, manutenção…"></div>
-        <button class="btn btn-primary" id="blSalvar">BLOQUEAR</button>
+        <button class="btn btn-primary" id="blSalvar">Bloquear horário</button>
 
         <h3 class="card-title" style="margin-top:22px">Bloqueios cadastrados</h3>
         ${lista.length ? lista.map(b => `
@@ -4260,7 +4373,7 @@ const AuthUI = (() => {
     const s1 = el('nsSenha').value, s2 = el('nsSenha2').value;
     if (s1.length < 6) { msg('A senha precisa de pelo menos 6 caracteres.'); return; }
     if (s1 !== s2) { msg('As duas senhas não são iguais. Digite de novo.'); return; }
-    btn.disabled = true; const txt = btn.textContent; btn.textContent = 'SALVANDO…';
+    btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Salvando…';
     try {
       const email = await Recuperacao.salvarSenha(s1);
       trocar('login');
@@ -4283,7 +4396,7 @@ const AuthUI = (() => {
       : 'Sem nuvem configurada: a conta e os dados ficam só neste celular. Dá para configurar a nuvem depois, em Ajustes.';
   }
   async function entrar(email, senha, btn) {
-    btn.disabled = true; const txt = btn.textContent; btn.textContent = 'ENTRANDO…';
+    btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Entrando…';
     try {
       await Auth.entrar(email, senha);
       esconder();
@@ -4292,7 +4405,7 @@ const AuthUI = (() => {
     finally { btn.disabled = false; btn.textContent = txt; }
   }
   async function cadastrar(d, btn) {
-    btn.disabled = true; const txt = btn.textContent; btn.textContent = 'CRIANDO…';
+    btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Criando…';
     try {
       const r = await Auth.cadastrar(d);
       if (r && r.pendenteConfirmacao) {
@@ -4343,7 +4456,7 @@ function abrirNuvem() {
     <div class="field"><label for="nvKey">Chave pública (anon key)</label>
       <input class="inp" id="nvKey" placeholder="eyJhbGciOi..." value="${esc(usandoBuild ? '' : (c.anonKey || ''))}">
       <p class="hint">Use a chave <b>anon/public</b>, que é feita para ficar no aplicativo — sozinha ela não abre nada, porque o banco decide o que cada sessão enxerga (RLS). Nunca use a <b>service_role</b>: ela ignora essas regras.</p></div>
-    <button class="btn btn-primary" id="nvSalvar">SALVAR E RECONECTAR</button>
+    <button class="btn btn-primary" id="nvSalvar">Salvar e reconectar</button>
     ${build ? `<button class="btn btn-ghost btn-sm" id="nvPadrao">Voltar ao servidor do app</button>` : ''}
     <button class="btn btn-danger btn-sm" id="nvLimpar">Trabalhar só neste aparelho</button>
     <button class="btn btn-ghost btn-sm" id="nvFechar">Cancelar</button>`;
@@ -4419,7 +4532,7 @@ function ligarEventos() {
     e.preventDefault();
     const tel = el('cdTel').value.trim();
     if (!telefoneValido(tel)) {
-      AuthUI.msg('Telefone incompleto. Use DDD + número, ex.: (31) 90000-0000.');
+      AuthUI.msg('Telefone incompleto. Use DDD + número, ex.: (35) 90000-0000.');
       el('cdTel').focus();
       return;
     }
@@ -4505,7 +4618,7 @@ function ligarEventos() {
   // perfil
   el('btnSalvarPerfil').onclick = () => {
     const tel = el('pfTel').value.trim();
-    if (!telefoneValido(tel)) { toast('Telefone incompleto. Ex.: (31) 90000-0000', true); el('pfTel').focus(); return; }
+    if (!telefoneValido(tel)) { toast('Telefone incompleto. Ex.: (35) 90000-0000', true); el('pfTel').focus(); return; }
     Perfil.salvar({
       nome: el('pfNome').value.trim(), proprietario: el('pfProp').value.trim(),
       telefone: tel, cidade: el('pfCidade').value.trim()

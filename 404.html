@@ -2,100 +2,149 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 <meta name="robots" content="noindex">
 <title>Agendar horário</title>
-
+<meta name="description" content="Escolha o serviço, o dia e o horário. Leva menos de um minuto.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Agende seu horário na barbearia">
+<meta property="og:description" content="Escolha o serviço, o dia e o horário. Leva menos de um minuto.">
+<meta property="og:image" content="https://edsonrafaeldossantos10-oss.github.io/barbearia-app/fotos/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script>
+/* O mesmo arquivo abre em /agendar.html?slug=x e em /agendar/x (via 404.html).
+   A base fixa a pasta do app, para fotos e fontes carregarem nos dois endereços. */
+document.write('<base href="' + location.pathname.replace(/(\/agendar\/.*|\/[^\/]*)$/, '/').replace(/"/g, '%22') + '">');
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <style>
-@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
-
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+/* cores, fontes e medidas: ver DESIGN.md */
 :root{
-  --bg:#111111; --surface:#1d1d1d; --surface-2:#242424; --surface-3:#303030;
-  --text:#ffffff; --text-2:#d6d6d6; --muted:#a0a0a0; --hair:rgba(255,255,255,0.10);
-  --in:#c9a227; --in-soft:rgba(201,162,39,0.14); --bad:#d03b3b; --good:#0ca30c;
-  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px; --sp:16px;
+  --bg:#111111; --surface:#1b1b1b; --surface-2:#262626; --surface-3:#343434;
+  --text:#ffffff; --text-2:#d6d6d6; --muted:#a8a8a8; --hair:rgba(255,255,255,.12);
+  --ouro:#d4ad35; --ouro-claro:#e2c15a; --tinta:#111111; --bad:#f0685e;
+  --polo:repeating-linear-gradient(-45deg,#f3ecdd 0 9px,#c43a2d 9px 18px,#f3ecdd 18px 27px,#2c4a86 27px 36px);
+  --r-sm:8px; --r-md:10px; --lado:20px;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --titulo:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
-button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
-input,textarea{outline:none}
-.hidden{display:none !important}
-#app{max-width:480px;margin:0 auto;min-height:100vh;padding:calc(var(--safe-t) + 22px) 18px calc(30px + var(--safe-b));display:flex;flex-direction:column}
-.brand{text-align:center;margin-bottom:22px}
-.brand .logo{width:84px;height:84px;border-radius:24px;overflow:hidden;margin:0 auto 14px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
-.brand::after{content:"";display:block;width:56px;height:2px;border-radius:2px;margin:14px auto 0;background:#c9a227}
-.brand h1{font-family:"Playfair Display",Georgia,serif;text-transform:none;letter-spacing:.2px;font-weight:600}
-.brand .logo svg{width:100%;height:100%;display:block}
-.brand h1{font-size:19px;font-weight:750;margin:0 0 4px}
-.brand p{font-size:13.5px;color:var(--muted);margin:0}
-.step-title{font-size:15px;font-weight:700;margin:0 0 14px}
-.card{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);padding:16px}
-.card + .card{margin-top:10px}
-.svc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);
-  border:1px solid var(--hair);border-radius:var(--r-lg);padding:16px;margin-bottom:10px;transition:.12s}
-.svc:active{background:var(--surface-2);transform:scale(.98)}
-.svc .nm{flex:1;min-width:0;font-size:15px;font-weight:700}
-.svc .du{font-size:12px;color:var(--muted);margin-top:2px}
-.svc .pr{font-size:16px;font-weight:800;color:var(--in);flex:none}
-.dayrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;line-height:1;margin:0}
+:focus-visible{outline:2px solid var(--ouro-claro);outline-offset:2px}
+
+/* fachada */
+.fachada{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:min(47vh,400px);
+  padding:calc(var(--safe-t) + 20px) var(--lado) 24px;
+  background:linear-gradient(180deg,rgba(17,17,17,.3) 0,rgba(17,17,17,.12) 35%,rgba(17,17,17,.88) 100%),url("fotos/fundo.jpg") 38% center/cover}
+.fachada .logo{width:64px;height:64px;border-radius:14px;display:block}
+.fachada h1{font-size:clamp(46px,14.5vw,68px);line-height:.9;text-wrap:balance;overflow-wrap:break-word}
+.fachada p{margin:12px 0 0;font-size:16px;color:var(--text)}
+.fachada p:empty{display:none}
+.polo{height:8px;background:var(--polo)}
+.compacta .fachada{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding-bottom:16px}
+.compacta .fachada .logo{width:48px;height:48px;border-radius:var(--r-md)}
+.compacta .fachada h1{font-size:30px}
+.compacta .fachada p{display:none}
+
+#conteudo{max-width:560px;margin:0 auto;padding:26px var(--lado) calc(36px + var(--safe-b))}
+#conteudo h2{font-size:32px;margin-bottom:14px}
+#conteudo h3{font-size:21px;font-weight:600;margin:24px 0 10px}
+.aviso{margin:0;font-size:17px;line-height:1.55;color:var(--text-2)}
+
+/* tabela de serviços */
+.svc{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:16px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--hair)}
+.svc:last-child{border-bottom:0}
+.svc .ft{width:92px;height:92px;border-radius:var(--r-md);overflow:hidden;background:var(--surface-2)}
+.svc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.svc .nm{display:block;font-family:var(--titulo);font-size:26px;font-weight:600;line-height:1.05}
+.svc .du{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.svc .pr{font-family:var(--titulo);font-size:27px;font-weight:700;color:var(--ouro-claro);white-space:nowrap}
+.svc:active img{transform:scale(1.04)}
+@media (hover:hover){.svc:hover img{transform:scale(1.04)} .btn-primary:hover{background:var(--ouro-claro)} .hchip:hover,.daychip:hover{background:var(--surface-3)}}
+
+/* resumo do que já foi escolhido */
+.escolha{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.escolha img{width:60px;height:60px;border-radius:var(--r-sm);object-fit:cover;flex:none}
+.escolha .tx{flex:1;min-width:0}
+.escolha b{display:block;font-family:var(--titulo);font-size:23px;font-weight:600;line-height:1.1}
+.escolha span{font-size:14.5px;color:var(--text-2)}
+.trocar{min-height:44px;padding:0 4px;color:var(--ouro-claro);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;flex:none}
+
+/* dia e hora */
+.dayrow{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--lado) * -1);padding:4px var(--lado) 8px;scrollbar-width:none}
 .dayrow::-webkit-scrollbar{display:none}
-.daychip{flex:none;width:58px;padding:12px 0;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--hair);
-  text-align:center;font-weight:700}
-.daychip .d1{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.daychip .d2{font-size:18px;margin-top:2px}
-.daychip.on{background:linear-gradient(180deg,#e2c15a,#c9a227 55%,#a8871f);border-color:#c9a227;color:#111111}
-.daychip.on .d1{color:rgba(26,18,9,.75)}
-.daychip[disabled]{opacity:.3;pointer-events:none}
-.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.hchip{padding:14px 0;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--hair);
-  font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
-.hchip:active{background:var(--surface-2)}
-.field{margin-top:16px}
-.field:first-child{margin-top:0}
-.field>label{display:block;font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
-.inp{width:100%;background:var(--surface-2);border:1px solid var(--hair);border-radius:var(--r-md);padding:14px;font-size:15px;color:var(--text)}
+.daychip{flex:none;width:66px;padding:10px 0;border-radius:var(--r-md);background:var(--surface-2);text-align:center;font-size:13.5px;color:var(--text-2)}
+.daychip b{display:block;font-family:var(--titulo);font-size:30px;font-weight:700;line-height:1.05;color:var(--text)}
+.daychip.on,.daychip.on b{background:var(--ouro);color:var(--tinta)}
+.daychip[disabled]{background:none;color:#7d7d7d;cursor:default}
+.daychip[disabled] b{color:#7d7d7d;text-decoration:line-through;text-decoration-thickness:1px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.hchip{min-height:52px;border-radius:var(--r-md);background:var(--surface-2);font-family:var(--titulo);font-weight:600;font-size:23px;font-variant-numeric:tabular-nums}
+.hchip:active{background:var(--ouro);color:var(--tinta)}
+
+/* dados */
+.field{margin-top:18px}
+.field label{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.inp{width:100%;min-height:54px;background:var(--surface-2);border:1px solid rgba(255,255,255,.18);border-radius:var(--r-md);padding:13px 15px;font-size:17px}
 .inp::placeholder{color:var(--muted)}
-.btn{width:100%;border-radius:var(--r-lg);padding:16px;font-size:15px;font-weight:750;letter-spacing:.3px;
-  display:flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;transition:.1s}
-.btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.4;pointer-events:none}
-.btn-primary{background:linear-gradient(180deg,#e2c15a,#c9a227 55%,#a8871f);color:#111111}
-.btn-ghost{background:var(--surface-2);color:var(--text-2);font-weight:650}
-.hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5}
-.err{background:rgba(208,59,59,.12);border:1px solid rgba(208,59,59,.35);color:#f0a0a0;border-radius:var(--r-md);padding:12px 14px;font-size:13px;margin:0 0 14px;line-height:1.45}
-.kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px}
-.kv:last-child{border-bottom:0}
+.inp[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14.5px;margin:7px 0 0}
+.err:empty{display:none}
+.btn{width:100%;min-height:56px;border-radius:var(--r-md);padding:14px 18px;font-size:17px;font-weight:700;margin-top:22px;transition:background .15s}
+.btn + .btn{margin-top:10px}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn-primary{background:var(--ouro);color:var(--tinta)}
+.btn-ghost{background:var(--surface-2)}
+.hint{font-size:15px;color:var(--text-2);margin:16px 0 0;line-height:1.55}
+
+/* recibo */
+.quando{font-family:var(--titulo);font-size:54px;font-weight:700;line-height:.95;color:var(--ouro-claro);margin:18px 0 20px}
+.quando small{display:block;font-size:26px;font-weight:600;color:var(--text);margin-bottom:6px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--hair)}
 .kv .k{color:var(--muted)}
-.kv .v{font-weight:700}
-.center-ic{width:64px;height:64px;border-radius:50%;background:rgba(12,163,12,.14);color:var(--good);
-  display:grid;place-items:center;margin:6px auto 18px}
-.center-ic svg{width:30px;height:30px}
-.topline{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.back{width:34px;height:34px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;flex:none;color:var(--text-2)}
-.spin{width:26px;height:26px;border:3px solid var(--surface-3);border-top-color:var(--in);border-radius:50%;
-  animation:sp .7s linear infinite;margin:40px auto}
+.kv .v{font-weight:600;text-align:right}
+
+.spin{width:28px;height:28px;border:3px solid var(--surface-3);border-top-color:var(--ouro);border-radius:50%;animation:sp .7s linear infinite;margin:36px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+@media (min-width:900px){
+  #app{display:grid;grid-template-columns:minmax(380px,46%) 1fr;min-height:100vh}
+  .topo,.compacta .topo{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+  .fachada,.compacta .fachada{flex:1;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:40px 48px 44px;background-position:center,40% center}
+  .fachada .logo,.compacta .fachada .logo{width:84px;height:84px;border-radius:18px}
+  .fachada h1,.compacta .fachada h1{font-size:clamp(64px,6.6vw,104px)}
+  .compacta .fachada p{display:block}
+  .fachada p:empty{display:none!important}
+  #conteudo{width:100%;padding:72px 48px}
+  #conteudo h2{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="brand">
-    <div class="logo"><img src="icons/icon-192.png" alt="" width="84" height="84" style="width:100%;height:100%;display:block"></div>
-    <h1 id="brandNome">Barbearia</h1>
-    <p id="brandSub">Agende seu horário</p>
-  </div>
-  <div id="conteudo"><div class="spin"></div></div>
+  <header class="topo">
+    <div class="fachada">
+      <img class="logo" src="icons/icon-192.png" alt="" width="64" height="64">
+      <div><h1 id="brandNome">Barbearia</h1><p id="brandSub"></p></div>
+    </div>
+    <div class="polo" aria-hidden="true"></div>
+  </header>
+  <main id="conteudo"><div class="spin" role="status" aria-label="Carregando"></div></main>
 </div>
 
 <script>
@@ -137,8 +186,7 @@ var estado = { slug: getSlug(), dados: null, servico: null, data: null, hora: nu
   nome: '', whatsapp: '', observacao: '' };
 
 function erroTela(msg) {
-  el('conteudo').innerHTML = '<div class="card" style="text-align:center">' +
-    '<p style="font-size:14.5px;color:var(--text-2);line-height:1.6;margin:0">' + esc(msg) + '</p></div>';
+  el('conteudo').innerHTML = '<p class="aviso">' + esc(msg) + '</p>';
 }
 
 async function iniciar() {
@@ -153,7 +201,9 @@ async function iniciar() {
     }
     return;
   }
-  el('brandNome').textContent = estado.dados.barbearia.nome || 'Barbearia';
+  var nomeB = estado.dados.barbearia.nome || 'Barbearia';
+  el('brandNome').textContent = nomeB;
+  document.title = 'Agendar horário | ' + nomeB;
   if (!estado.dados.agendamento_ativo) {
     erroTela('O agendamento online desta barbearia está desativado no momento. Entre em contato diretamente com o barbeiro.');
     return;
@@ -165,131 +215,199 @@ async function iniciar() {
   telaServicos();
 }
 
-function topline(titulo, aoVoltar) {
-  return '<div class="topline"><button class="back" id="btnVoltar" aria-label="Voltar">' +
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>' +
-    '<h2 class="step-title" style="margin:0">' + esc(titulo) + '</h2></div>';
+/* ---------- apoio visual ---------- */
+var DIAS_LONGO = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+
+/** Foto do serviço pelo nome; sem correspondência, foto das ferramentas. */
+function fotoDe(nome) {
+  var n = String(nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  var f = /corte.*barba|barba.*corte|combo|completo|pacote/.test(n) ? 'corte-barba'
+    : /barba|navalh|bigode|cavanhaque/.test(n) ? 'barba'
+    : /sobrancel/.test(n) ? 'sobrancelha'
+    : /corte|cabelo|degrad|maquin|pezinho|social|infantil/.test(n) ? 'corte' : 'servico';
+  return 'fotos/' + f + '.jpg';
+}
+/** Preço de vitrine: sem centavos quando o valor é redondo. */
+function preco(v) { return brl(v).replace(/,00$/, '').replace(' ', '\u00a0'); }
+
+function diasAbertos() {
+  var h = estado.dados.horarios || {};
+  return [1, 2, 3, 4, 5, 6, 0].filter(function (d) { return Array.isArray(h[String(d)]) && h[String(d)].length > 0; });
+}
+/** "De segunda a sábado" quando os dias são seguidos; senão, lista os dias. */
+function textoDias() {
+  var d = diasAbertos(); if (!d.length) return '';
+  var ordem = d.map(function (x) { return x === 0 ? 7 : x; });
+  var seguidos = ordem.every(function (x, i) { return i === 0 || x === ordem[i - 1] + 1; });
+  if (seguidos && d.length > 2) return 'De ' + DIAS_LONGO[d[0]] + ' a ' + DIAS_LONGO[d[d.length - 1]];
+  var n = d.map(function (x) { return DIAS_LONGO[x]; });
+  n = n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n[0];
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+function dataFmt(iso) {
+  var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return DIAS_LONGO[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES_ABREV[d.getMonth()];
+}
+/** Troca de tela: fachada grande só na primeira etapa. */
+function mostrar(html, compacta) {
+  document.body.classList.toggle('compacta', !!compacta);
+  el('conteudo').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+function resumo(linha) {
+  return '<div class="escolha"><img src="' + fotoDe(estado.servico.nome) + '" alt="">' +
+    '<div class="tx"><b>' + esc(estado.servico.nome) + '</b><span>' + esc(linha) + '</span></div>' +
+    '<button class="trocar" id="btnVoltar">Trocar</button></div>';
 }
 
+/* ---------- 1. serviço ---------- */
 function telaServicos() {
-  el('brandSub').textContent = 'Escolha o serviço';
-  el('conteudo').innerHTML = estado.dados.servicos.map(function (s) {
-    return '<button class="svc" data-svc="' + esc(s.id) + '">' +
-      '<span style="flex:1;min-width:0"><span class="nm">' + esc(s.nome) + '</span>' +
-      '<div class="du">' + s.duracao_min + ' minutos</div></span>' +
-      '<span class="pr">' + brl(s.valor) + '</span></button>';
-  }).join('');
+  var s = estado.dados.servicos;
+  var menor = Math.min.apply(null, s.map(function (x) { return Number(x.valor) || 0; }));
+  var dias = textoDias();
+  el('brandSub').textContent = (dias ? dias + ', ' : '') + (dias ? 'a' : 'A') + ' partir de ' + preco(menor);
+  mostrar('<h2>Escolha o serviço</h2>' + s.map(function (x) {
+    return '<button class="svc" data-svc="' + esc(x.id) + '">' +
+      '<span class="ft"><img src="' + fotoDe(x.nome) + '" alt="" width="92" height="92"></span>' +
+      '<span><span class="nm">' + esc(x.nome) + '</span><span class="du">' + esc(x.duracao_min) + ' minutos</span></span>' +
+      '<span class="pr">' + preco(x.valor) + '</span></button>';
+  }).join(''));
   document.querySelectorAll('[data-svc]').forEach(function (b) {
     b.onclick = function () {
-      estado.servico = estado.dados.servicos.find(function (s) { return s.id === b.dataset.svc; });
+      estado.servico = s.find(function (x) { return String(x.id) === b.dataset.svc; });
       telaData();
     };
   });
 }
 
+/* ---------- 2. dia e horário ---------- */
 function telaData() {
-  el('brandSub').textContent = estado.servico.nome + ' · ' + brl(estado.servico.valor);
-  var dias = [];
+  var abertos = diasAbertos(), dias = [];
   for (var i = 0; i < 21; i++) { var d = new Date(); d.setDate(d.getDate() + i); dias.push(d); }
-  var horarios = estado.dados.horarios || {};
-  var html = topline('Escolha a data') +
-    '<div class="dayrow" id="dayrow">' + dias.map(function (d) {
-      var dow = d.getDay();
-      var temJanela = Array.isArray(horarios[String(dow)]) && horarios[String(dow)].length > 0;
-      return '<button class="daychip" data-dia="' + isoLocal(d) + '"' + (temJanela ? '' : ' disabled') + '>' +
-        '<div class="d1">' + DIAS_ABREV[dow] + '</div><div class="d2">' + d.getDate() + '</div></button>';
-    }).join('') + '</div>' +
-    '<div id="horariosWrap"></div>';
-  el('conteudo').innerHTML = html;
+  mostrar(resumo(estado.servico.duracao_min + ' minutos, ' + preco(estado.servico.valor)) +
+    '<h2>Escolha o dia e o horário</h2>' +
+    '<div class="dayrow">' + dias.map(function (d) {
+      return '<button class="daychip" data-dia="' + isoLocal(d) + '" aria-pressed="false" aria-label="' + dataFmt(isoLocal(d)) + '"' +
+        (abertos.indexOf(d.getDay()) >= 0 ? '' : ' disabled') + '>' +
+        DIAS_ABREV[d.getDay()] + '<b>' + d.getDate() + '</b>' + MESES_ABREV[d.getMonth()] + '</button>';
+    }).join('') + '</div><div id="horariosWrap" aria-live="polite"></div>', true);
   el('btnVoltar').onclick = telaServicos;
   document.querySelectorAll('[data-dia]').forEach(function (b) {
-    b.onclick = function () {
-      document.querySelectorAll('[data-dia]').forEach(function (x) { x.classList.toggle('on', x === b); });
-      estado.data = b.dataset.dia;
-      carregarHorarios();
-    };
+    b.onclick = function () { escolherDia(b); };
   });
+  // já abre no dia escolhido antes ou no primeiro dia de atendimento
+  var ini = (estado.data && document.querySelector('[data-dia="' + estado.data + '"]:not([disabled])')) ||
+    document.querySelector('[data-dia]:not([disabled])');
+  if (ini) escolherDia(ini);
 }
-
+function escolherDia(b) {
+  document.querySelectorAll('[data-dia]').forEach(function (x) {
+    x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b);
+  });
+  estado.data = b.dataset.dia;
+  carregarHorarios();
+}
 async function carregarHorarios() {
-  var wrap = el('horariosWrap');
-  wrap.innerHTML = '<div class="spin"></div>';
-  var lista = [];
+  var wrap = el('horariosWrap'), dia = estado.data, lista;
+  wrap.innerHTML = '<div class="spin" role="status" aria-label="Buscando horários"></div>';
   try {
-    lista = await rpc('horarios_disponiveis', { p_slug: estado.slug, p_data: estado.data, p_servico_id: estado.servico.id });
+    lista = await rpc('horarios_disponiveis', { p_slug: estado.slug, p_data: dia, p_servico_id: estado.servico.id });
   } catch (e) {
-    wrap.innerHTML = '<p class="hint">Não foi possível carregar os horários. Tente novamente.</p>';
+    if (dia === estado.data) wrap.innerHTML = '<p class="hint">Não foi possível carregar os horários. Toque no dia para tentar de novo.</p>';
     return;
   }
-  if (!lista.length) { wrap.innerHTML = '<p class="hint">Nenhum horário disponível neste dia. Escolha outra data.</p>'; return; }
-  wrap.innerHTML = '<div class="hgrid" id="hgrid">' + lista.map(function (h) {
-    return '<button class="hchip" data-hora="' + esc(h) + '">' + esc(h) + '</button>';
-  }).join('') + '</div>';
-  document.querySelectorAll('[data-hora]').forEach(function (b) {
+  if (dia !== estado.data) return; // o cliente já tocou em outro dia
+  if (!lista || !lista.length) { wrap.innerHTML = '<p class="hint">Não há horário livre neste dia. Escolha outra data.</p>'; return; }
+  var turnos = [['Manhã', 0, 12], ['Tarde', 12, 18], ['Noite', 18, 24]];
+  wrap.innerHTML = turnos.map(function (t) {
+    var hs = lista.filter(function (h) { var n = parseInt(h, 10); return n >= t[1] && n < t[2]; });
+    return hs.length ? '<h3>' + t[0] + '</h3><div class="hgrid">' + hs.map(function (h) {
+      return '<button class="hchip" data-hora="' + esc(h) + '">' + esc(h) + '</button>';
+    }).join('') + '</div>' : '';
+  }).join('');
+  wrap.querySelectorAll('[data-hora]').forEach(function (b) {
     b.onclick = function () { estado.hora = b.dataset.hora; telaDados(); };
   });
 }
 
-function telaDados() {
-  el('brandSub').textContent = estado.servico.nome + ' · ' + dataFmt(estado.data) + ' às ' + estado.hora;
-  el('conteudo').innerHTML = topline('Seus dados') +
-    '<div id="ddErro"></div>' +
-    '<div class="field"><label>Nome</label><input class="inp" id="ddNome" placeholder="Seu nome" value="' + esc(estado.nome) + '"></div>' +
-    '<div class="field"><label>WhatsApp</label><input class="inp" id="ddWhats" type="tel" inputmode="tel" placeholder="(31) 90000-0000" value="' + esc(estado.whatsapp) + '"></div>' +
-    '<div class="field"><label>Observação (opcional)</label><input class="inp" id="ddObs" maxlength="140" placeholder="ex.: prefiro corte mais curto" value="' + esc(estado.observacao) + '"></div>' +
-    '<button class="btn btn-primary" id="btnConfirmar">CONFIRMAR AGENDAMENTO</button>';
-  el('btnVoltar').onclick = telaData;
-  el('ddWhats').oninput = function (e) {
-    var d = soDigitos(e.target.value).slice(0, 11);
-    var v = !d ? '' : d.length <= 2 ? '(' + d : d.length <= 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2)
-      : d.length <= 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6) : '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-    e.target.value = v;
-  };
-  el('btnConfirmar').onclick = confirmar;
+/* ---------- 3. dados do cliente ---------- */
+function campo(id, rotulo, attrs, valor) {
+  return '<div class="field"><label for="' + id + '">' + rotulo + '</label>' +
+    '<input class="inp" id="' + id + '" ' + attrs + ' aria-describedby="' + id + 'Err" value="' + esc(valor) + '">' +
+    '<p class="err" id="' + id + 'Err" role="alert"></p></div>';
 }
-
-function dataFmt(iso) {
-  var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
-  return String(d.getDate()).padStart(2, '0') + ' ' + MESES_ABREV[d.getMonth()];
+function erroCampo(id, msg) {
+  el(id + 'Err').textContent = msg || '';
+  el(id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+function telaDados() {
+  mostrar(resumo(dataFmt(estado.data) + ' às ' + estado.hora) +
+    '<h2>Quem vai ser atendido?</h2><form id="ddForm" novalidate>' +
+    campo('ddNome', 'Nome', 'autocomplete="name" placeholder="Seu nome"', estado.nome) +
+    campo('ddWhats', 'WhatsApp', 'type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(35) 90000-0000"', estado.whatsapp) +
+    campo('ddObs', 'Observação (opcional)', 'maxlength="140" placeholder="Ex.: prefiro o corte mais curto"', estado.observacao) +
+    '<p class="err" id="ddErro" role="alert" style="margin-top:18px"></p>' +
+    '<button class="btn btn-primary" id="btnConfirmar" type="submit">Pedir este horário</button></form>' +
+    '<p class="hint">Seu nome e WhatsApp são usados só para confirmar este horário.</p>', true);
+  el('btnVoltar').onclick = telaData;
+  el('ddNome').oninput = function () { erroCampo('ddNome'); };
+  el('ddWhats').oninput = function (e) {
+    erroCampo('ddWhats');
+    var d = soDigitos(e.target.value).slice(0, 11);
+    e.target.value = !d ? '' : d.length <= 2 ? '(' + d : d.length <= 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2)
+      : d.length <= 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6) : '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  };
+  el('ddForm').onsubmit = function (e) { e.preventDefault(); confirmar(); };
 }
 
 async function confirmar() {
-  var nome = el('ddNome').value.trim();
-  var whats = soDigitos(el('ddWhats').value);
-  var obs = el('ddObs').value.trim();
-  if (nome.length < 2) { el('ddErro').innerHTML = '<div class="err">Informe seu nome.</div>'; return; }
-  if (whats.length < 10) { el('ddErro').innerHTML = '<div class="err">Informe um WhatsApp válido, com DDD.</div>'; return; }
+  var nome = el('ddNome').value.trim(), obs = el('ddObs').value.trim();
+  var nomeOk = nome.length >= 2, whatsOk = soDigitos(el('ddWhats').value).length >= 10;
+  erroCampo('ddNome', nomeOk ? '' : 'Informe seu nome.');
+  erroCampo('ddWhats', whatsOk ? '' : 'Informe o WhatsApp com DDD.');
+  if (!nomeOk || !whatsOk) { el(nomeOk ? 'ddWhats' : 'ddNome').focus(); return; }
   estado.nome = nome; estado.whatsapp = el('ddWhats').value.trim(); estado.observacao = obs;
 
-  var btn = el('btnConfirmar'); btn.disabled = true; btn.textContent = 'ENVIANDO…';
+  var btn = el('btnConfirmar'); btn.disabled = true; btn.textContent = 'Enviando…'; el('ddErro').textContent = '';
   try {
     var r = await rpc('criar_agendamento_publico', {
       p_slug: estado.slug, p_servico_id: estado.servico.id, p_data: estado.data, p_hora: estado.hora + ':00',
       p_cliente_nome: nome, p_cliente_whatsapp: estado.whatsapp, p_observacao: obs || null
     });
-    telaConfirmado(r);
+    telaPedido(r);
   } catch (e) {
-    el('ddErro').innerHTML = '<div class="err">' + esc(e.message) + '</div>';
-    btn.disabled = false; btn.textContent = 'CONFIRMAR AGENDAMENTO';
+    el('ddErro').textContent = e.message;
+    btn.disabled = false; btn.textContent = 'Pedir este horário';
     if (/reservado/i.test(e.message)) setTimeout(telaData, 1600);
   }
 }
 
-function telaConfirmado(r) {
-  el('brandSub').textContent = 'Tudo certo!';
-  el('conteudo').innerHTML =
-    '<div class="center-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>' +
-    '<h2 class="step-title" style="text-align:center">Agendamento confirmado</h2>' +
-    '<div class="card">' +
-      '<div class="kv"><span class="k">Barbearia</span><span class="v">' + esc(r.barbearia) + '</span></div>' +
-      '<div class="kv"><span class="k">Serviço</span><span class="v">' + esc(r.servico) + '</span></div>' +
-      '<div class="kv"><span class="k">Valor</span><span class="v">' + brl(r.valor) + '</span></div>' +
-      '<div class="kv"><span class="k">Data</span><span class="v">' + esc(r.data) + '</span></div>' +
-      '<div class="kv"><span class="k">Horário</span><span class="v">' + esc(r.hora) + '</span></div>' +
-      '<div class="kv"><span class="k">Cliente</span><span class="v">' + esc(r.cliente) + '</span></div>' +
-    '</div>' +
-    '<p class="hint">O barbeiro vai confirmar seu horário em breve. Guarde a data e o horário acima.</p>' +
-    '<button class="btn btn-ghost" id="btnNovo">NOVO AGENDAMENTO</button>';
+/* ---------- 4. pedido enviado ---------- */
+/** Evento de calendário com aviso 2 horas antes, para o cliente não esquecer. */
+function baixarCalendario(ev) {
+  var z = function (n) { return String(n).padStart(2, '0'); };
+  var utc = function (d) { return d.getUTCFullYear() + z(d.getUTCMonth() + 1) + z(d.getUTCDate()) + 'T' + z(d.getUTCHours()) + z(d.getUTCMinutes()) + '00Z'; };
+  var t = function (s) { return String(s).replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, ' '); };
+  var ini = new Date(ev.data + 'T' + ev.hora + ':00'), fim = new Date(ini.getTime() + (Number(ev.min) || 30) * 60000);
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barbearia//Agenda//PT', 'BEGIN:VEVENT',
+    'UID:' + ini.getTime() + '@barbearia-app', 'DTSTAMP:' + utc(new Date()), 'DTSTART:' + utc(ini), 'DTEND:' + utc(fim),
+    'SUMMARY:' + t(ev.servico + ' na ' + ev.barbearia), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(ev.servico),
+    'TRIGGER:-PT2H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  var a = document.createElement('a'), u = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.href = u; a.download = 'horario-barbearia.ics'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+}
+function telaPedido(r) {
+  var ev = { data: estado.data, hora: estado.hora, min: estado.servico.duracao_min, servico: r.servico, barbearia: r.barbearia };
+  mostrar('<h2>Pedido enviado</h2>' +
+    '<p class="aviso">O barbeiro ainda vai confirmar este horário.</p>' +
+    '<p class="quando"><small>' + esc(dataFmt(estado.data)) + '</small>' + esc(r.hora) + '</p>' +
+    '<div class="kv"><span class="k">Serviço</span><span class="v">' + esc(r.servico) + '</span></div>' +
+    '<div class="kv"><span class="k">Valor</span><span class="v">' + brl(r.valor) + '</span></div>' +
+    '<div class="kv"><span class="k">Cliente</span><span class="v">' + esc(r.cliente) + '</span></div>' +
+    '<button class="btn btn-primary" id="btnCal">Salvar no calendário</button>' +
+    '<button class="btn btn-ghost" id="btnNovo">Pedir outro horário</button>', true);
+  el('btnCal').onclick = function () { baixarCalendario(ev); };
   el('btnNovo').onclick = function () {
     estado.servico = null; estado.data = null; estado.hora = null; estado.observacao = '';
     telaServicos();
