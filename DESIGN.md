@@ -1,4 +1,4 @@
-# Padrão visual do app da barbearia (v2.8.0)
+# Padrão visual do app da barbearia (v2.9.0)
 
 Seguir este arquivo em toda tela nova, no app (`index.html`) e na página pública (`agendar.html`, copiada em `404.html`).
 

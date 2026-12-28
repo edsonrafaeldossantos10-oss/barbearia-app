@@ -11,13 +11,15 @@
    Sem isso os celulares continuam abrindo a versão antiga do cache.
    ============================================================ */
 
-const CACHE = 'barbearia-v2.8.0';
+const CACHE = 'barbearia-v2.9.0';
 
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './config.js',
+  './voz.js',
+  './cortes.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-192.png',

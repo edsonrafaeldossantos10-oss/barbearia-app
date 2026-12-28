@@ -712,6 +712,49 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
   .hero .value{font-size:54px} .stat .v{font-size:25px} .stat{padding:14px 12px}
   .nav button{font-size:11px} #nomeNegocio{font-size:26px}
 }
+/* ---------- LANÇAR POR VOZ ---------- */
+.btn-voz{margin:0 0 14px}
+.choice .c-voz{grid-column:1 / -1;flex-direction:row;background:var(--surface-2);color:var(--ouro-claro);padding:15px;min-height:60px}
+.choice .c-voz svg{width:22px;height:22px}
+.vozmic{width:88px;height:88px;border-radius:50%;margin:6px auto 0;display:grid;place-items:center;background:var(--ouro);color:var(--tinta)}
+.vozmic svg{width:38px;height:38px}
+.vozmic.on{background:var(--out);animation:ouvindo 1.4s ease-in-out infinite}
+@keyframes ouvindo{0%,100%{box-shadow:0 0 0 0 rgba(232,96,77,.5)}50%{box-shadow:0 0 0 14px rgba(232,96,77,0)}}
+.vozstatus{text-align:center;font-weight:600;font-size:15px;margin:12px 0 4px}
+.vozstatus.erro,.vl-aviso{color:var(--warn)}
+.vozex{text-align:center;font-size:14px;color:var(--text-2);line-height:1.5;margin:0}
+#vzTexto{resize:vertical;line-height:1.45;display:block}
+#vzSalvar span{display:block}
+#vzSalvar small{display:block;font-size:13px;font-weight:600;margin-top:2px}
+.vozlinha{padding:6px 0 10px;border-bottom:1px solid var(--hair)}
+.vl-resumo{width:100%;min-height:56px;padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;text-align:left}
+.vl-tx b{display:block;font-size:16px;font-weight:650}
+.vl-tx span{display:block;font-size:13px;color:var(--text-2);overflow-wrap:anywhere}
+.vl-valor{font-family:var(--font-titulo);font-size:23px;font-weight:600;color:var(--ouro-claro);text-align:right}
+.vozlinha.saida .vl-valor{color:var(--out)}
+.vl-corrigir{grid-column:2;font-size:13px;font-weight:600;color:var(--text-2);text-decoration:underline;text-align:right}
+.vl-tirar{min-height:44px;color:var(--bad);font-size:14px;font-weight:600}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 12px}
+.vl-tipo{flex:1;margin:0!important;max-width:240px}
+.vozlinha.saida .vl-tipo .on{color:var(--out)}
+.vl-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vl-campos .inp{min-height:48px}
+.vl-aviso{font-size:13px;font-weight:600;margin:0 0 6px}
+
+/* ---------- MEUS CORTES ---------- */
+.cortes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cortes.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.corte{position:relative;aspect-ratio:4/5;border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2);padding:0}
+.corte img{width:100%;height:100%;object-fit:cover;display:block}
+.corte span{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);background:rgba(17,17,17,.86);border-radius:6px;padding:3px 8px;
+  font-size:13px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fotoadd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.fotoadd .btn{margin:0;cursor:pointer;white-space:nowrap;padding:14px 8px}
+.fotoadd input,.fotolbl input{position:absolute;width:1px;height:1px;opacity:0}
+.fotoadd .btn:focus-within,.fotolbl:focus-within{outline:2px solid var(--ouro-claro);outline-offset:2px}
+.fotolbl{cursor:pointer}
+.cortefoto{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:var(--r-sm);background:var(--bg)}
+
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
 </style>
 </head>
@@ -845,6 +888,7 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
     <div class="cmpline" id="hCmp"></div>
   </div>
   <div class="polo" aria-hidden="true"></div>
+  <button type="button" class="btn btn-ghost btn-voz" id="btnVozInicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>Lançar por voz</button>
 
   <div class="instalarfaixa hidden" id="faixaInstalar">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
@@ -865,6 +909,14 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
     <div class="stat tap" id="cardDespesas"><div class="k"><span class="dot" style="background:var(--out)"></span>Despesas</div><div class="v out" id="hDesp">R$ 0,00</div><div class="m" id="hDespM">ver detalhes</div></div>
     <div class="stat tap" id="cardAtend"><div class="k">Atendimentos</div><div class="v" id="hAtend">0</div><div class="m" id="hAtendM">—</div></div>
     <div class="stat"><div class="k">Ticket médio</div><div class="v" id="hTicket">R$ 0,00</div><div class="m" id="hTicketM">—</div></div>
+  </div>
+
+  <div class="card" id="cardCortes" style="margin-top:12px">
+    <h3 class="card-title">Meus cortes</h3>
+    <div class="cortes tres hidden" id="ctInicio"></div>
+    <p class="hint" id="ctInicioTx" style="margin:0">Guarde aqui as fotos dos cortes que você fez.</p>
+    <label class="btn btn-ghost btn-sm fotolbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Adicionar foto<input type="file" accept="image/*" multiple data-fotocorte></label>
+    <button type="button" class="btn btn-ghost btn-sm hidden" id="btnVerCortes">Ver todas as fotos</button>
   </div>
 
   <div class="card" id="cardAgendaInicio" style="margin-top:12px">
@@ -927,6 +979,22 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
   <div class="card" style="margin-top:16px"><h3 class="card-title">Qual serviço vende mais</h3><div class="hbar" id="aServ"></div></div>
   <div class="card"><h3 class="card-title">Por forma de pagamento</h3><div class="hbar" id="aPag"></div></div>
   <div class="card"><h3 class="card-title">Registros</h3><div id="aLista"></div></div>
+</section>
+
+<!-- ================= MEUS CORTES ================= -->
+<section class="screen" id="s-cortes">
+  <div class="topbar">
+    <button class="iconbtn" data-back="inicio" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h1>Meus cortes</h1>
+  </div>
+  <div class="fotoadd">
+    <label class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tirar foto<input type="file" accept="image/*" capture="environment" data-fotocorte></label>
+    <label class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg>Da galeria<input type="file" accept="image/*" multiple data-fotocorte></label>
+  </div>
+  <div class="perfilter hidden" id="ctFiltro"></div>
+  <div class="cortes" id="ctGrade"></div>
+  <p class="hint hidden" id="ctVazio">Nenhuma foto ainda. Tire a primeira quando terminar o próximo corte.</p>
+  <p class="hint" style="margin-top:18px">As fotos ficam guardadas só neste celular e não entram no backup. Para ter uma cópia, abra a foto e toque em Compartilhar.</p>
 </section>
 
 <!-- ================= HISTÓRICO ================= -->
@@ -1190,6 +1258,7 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
   <div class="choice">
     <button class="c-in" id="chEntrada"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Entrada</button>
     <button class="c-out" id="chSaida"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg></span>Saída</button>
+    <button class="c-voz" id="chVoz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>Lançar por voz</button>
     <button class="c-alt" id="chAtend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Registrar atendimento</button>
   </div>
 </div></div>
@@ -1197,6 +1266,8 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
 <div class="sheet" id="sheetForm"><div class="sheet-in" id="formBody"></div></div>
 <div class="sheet" id="sheetDetail"><div class="sheet-in" id="detailBody"></div></div>
 <div class="sheet" id="sheetNuvem"><div class="sheet-in" id="nuvemBody"></div></div>
+<div class="sheet" id="sheetVoz"><div class="sheet-in" id="vozBody"></div></div>
+<div class="sheet" id="sheetCorte"><div class="sheet-in" id="corteBody"></div></div>
 <div class="sheet" id="sheetItem"><div class="sheet-in" id="itemBody"></div></div>
 <div class="sheet" id="sheetAgendaLogin"><div class="sheet-in" id="agendaLoginBody"></div></div>
 <div class="sheet" id="sheetAgendaItem"><div class="sheet-in" id="agendaItemBody"></div></div>
@@ -1232,7 +1303,7 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
 /* ------------------------------------------------------------------
    0. CONSTANTES E UTILITÁRIOS
 ------------------------------------------------------------------ */
-const APP = { nome: 'Barbearia', versao: '2.8.0', schema: 3 };
+const APP = { nome: 'Barbearia', versao: '2.9.0', schema: 3 };
 const K = {
   contas:  'gtm.contas.v2',       // barbearias + usuários (metadados, sem dados de negócio)
   dados:   id => 'gtm.dados.' + id, // dados de negócio POR barbearia
@@ -2923,6 +2994,7 @@ const UI = (() => {
     else if (t === 'ajustes') renderAjustes();
     else if (t === 'perfil') renderPerfil();
     else if (t === 'catalogo') renderCatalogo();
+    else if (t === 'cortes') Cortes.render();
     else if (t === 'agenda') renderAgenda();
     else if (t === 'agenda-servicos') renderAgendaServicos();
   }
@@ -2972,6 +3044,7 @@ const UI = (() => {
     el('ultimos').innerHTML = ult.length ? ult.map(itemHTML).join('') : '<div class="chart-empty">Nenhum lançamento no período.</div>';
     ligarItens(el('ultimos'));
 
+    Cortes.renderInicio();
     atualizarCardAgendaInicio();
   }
 
@@ -3273,6 +3346,9 @@ const UI = (() => {
     pillHTML, agendaCacheAtual, carregarAgenda };
 })();
 </script>
+<!-- módulos em arquivo próprio: lançamento por voz e fotos dos cortes -->
+<script src="voz.js"></script>
+<script src="cortes.js"></script>
 <script>
 "use strict";
 /* ------------------------------------------------------------------
@@ -3283,6 +3359,7 @@ function abrirSheet(id) {
   el('scrim').classList.add('on');
 }
 function fecharSheets() {
+  Voz.parar();                                  // fechar a tela sempre desliga o microfone
   document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
   el('scrim').classList.remove('on');
 }
@@ -4555,6 +4632,8 @@ function ligarEventos() {
   el('cardAtend').onclick = () => UI.ir('atendimentos');
   el('verTudo').onclick = () => UI.ir('historico');
   el('btnAjustes').onclick = () => UI.ir('ajustes');
+  Voz.ligar();
+  Cortes.ligar();
   el('linkPerfil').onclick = () => UI.ir('perfil');
   el('linkCatalogo').onclick = () => UI.ir('catalogo');
   el('linkAgenda').onclick = () => UI.ir('agenda');
