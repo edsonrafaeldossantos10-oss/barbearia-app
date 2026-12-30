@@ -11,7 +11,7 @@
    Sem isso os celulares continuam abrindo a versão antiga do cache.
    ============================================================ */
 
-const CACHE = 'barbearia-v2.9.0';
+const CACHE = 'barbearia-v2.9.1';
 
 const SHELL = [
   './',
@@ -20,12 +20,12 @@ const SHELL = [
   './config.js',
   './voz.js',
   './cortes.js',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/maskable-192.png',
-  './icons/maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png',
+  './icons/poste-icon-192.png',
+  './icons/poste-icon-512.png',
+  './icons/poste-maskable-192.png',
+  './icons/poste-maskable-512.png',
+  './icons/poste-apple-touch-icon.png',
+  './icons/poste-favicon-32.png',
   // fontes do app (Inter e Barlow Condensed) — hospedadas aqui, funcionam sem internet
   ...['inter-latin-400', 'inter-latin-500', 'inter-latin-600', 'inter-latin-700', 'inter-latin-800',
       'barlow-condensed-latin-500', 'barlow-condensed-latin-600', 'barlow-condensed-latin-700'].map(f => './fonts/' + f + '-normal.woff2'),

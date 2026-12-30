@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/poste-favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/poste-icon-192.png">
+<link rel="apple-touch-icon" href="icons/poste-apple-touch-icon.png">
 <script src="config.js"></script>
 <style>
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
@@ -762,7 +762,7 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
 <!-- ================= TELA DE INSTALAÇÃO ================= -->
 <div id="telaInstalar" class="hidden">
   <div class="box">
-    <div class="mark"><img src="icons/icon-512.png" alt="" id="markImg"></div>
+    <div class="mark"><img src="icons/poste-icon-512.png" alt="" id="markImg"></div>
     <h1>Barbearia</h1>
     <p class="lead">Gestão financeira do seu negócio<br>na palma da mão.</p>
 
@@ -786,7 +786,7 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
 <!-- ================= AUTENTICAÇÃO ================= -->
 <div id="auth" class="hidden"><div class="box">
   <div class="brand">
-    <div class="logo"><img src="icons/icon-192.png" alt=""></div>
+    <div class="logo"><img src="icons/poste-icon-192.png" alt=""></div>
     <h1 id="authTitle">Entrar na sua conta</h1>
     <p id="authSub">Cada barbearia tem seus próprios dados.</p>
   </div>
@@ -1228,7 +1228,7 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
 
 <!-- ================= TELA DE PIN ================= -->
 <div id="lock" class="hidden">
-  <div class="logo"><img src="icons/icon-192.png" alt=""></div>
+  <div class="logo"><img src="icons/poste-icon-192.png" alt=""></div>
   <h1 id="lockTitle">Barbearia</h1>
   <p id="lockMsg">Digite seu PIN de acesso</p>
   <div class="pindots" id="pinDots"></div>
@@ -1303,7 +1303,7 @@ table.dt th{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5p
 /* ------------------------------------------------------------------
    0. CONSTANTES E UTILITÁRIOS
 ------------------------------------------------------------------ */
-const APP = { nome: 'Barbearia', versao: '2.9.0', schema: 3 };
+const APP = { nome: 'Barbearia', versao: '2.9.1', schema: 3 };
 const K = {
   contas:  'gtm.contas.v2',       // barbearias + usuários (metadados, sem dados de negócio)
   dados:   id => 'gtm.dados.' + id, // dados de negócio POR barbearia
@@ -4992,7 +4992,7 @@ const App = (() => {
     try {
       const m = { name: 'Barbearia · Gestão Financeira', short_name: 'Barbearia', start_url: '.',
         display: 'standalone', background_color: '#111111', theme_color: '#111111',
-        icons: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }] };
+        icons: [{ src: 'icons/poste-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }] };
       const l = document.createElement('link');
       l.rel = 'manifest';
       l.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
